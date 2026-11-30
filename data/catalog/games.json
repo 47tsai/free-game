@@ -306,7 +306,7 @@
     {
       "added_at": "2026-11-30T10:01:35.249473Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83608/dlsite-2026-december-free-games",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-11-30T10:43:45.509Z",
@@ -320,7 +320,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.dlsite.com/maniax/work/=/product_id/RJ116935.html",
       "title": "マザコン天国～同級生の母親たちを巨根で僕だけの孕ママに!～",
-      "updated_at": "2026-11-30T10:43:45.509Z"
+      "updated_at": "2026-11-30T13:09:53.022550Z"
     },
     {
       "added_at": "2026-11-27T22:01:23.881290Z",
@@ -343,5 +343,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T10:43:45.509Z"
+  "updated_at": "2026-11-30T13:09:53.282775Z"
 }
