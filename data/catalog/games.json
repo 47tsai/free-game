@@ -304,6 +304,25 @@
       "updated_at": "2026-11-21T22:01:31.710136Z"
     },
     {
+      "added_at": "2026-11-30T10:01:35.249473Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83608/dlsite-2026-december-free-games",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/9661b551-51e9-43f6-9ef4-20446648e0fd.jpg",
+      "created_at": "2026-11-30T10:01:35.249473Z",
+      "external_product_id": "RJ116935.html",
+      "id": "game_e1b3c91b-1441-58d4-9e8a-79c361656a04",
+      "normalized_title": "マザコン天国 同級生の母親たちを巨根で僕だけの孕ママに",
+      "offer_end_at": null,
+      "platform": "dlsite",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.dlsite.com/maniax/work/=/product_id/RJ116935.html",
+      "title": "マザコン天国～同級生の母親たちを巨根で僕だけの孕ママに!～",
+      "updated_at": "2026-11-30T10:01:35.249473Z"
+    },
+    {
       "added_at": "2026-11-27T22:01:23.881290Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83565/gog-dead-age-2-free-to-claim-limited-time",
       "claim_notification_pending": false,
@@ -324,5 +343,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-28T04:01:23.372551Z"
+  "updated_at": "2026-11-30T10:01:35.440317Z"
 }
