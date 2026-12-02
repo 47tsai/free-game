@@ -195,12 +195,24 @@ class FourGamersArticleAnalyzer:
         observation: SourceObservation,
         html: bytes | str,
     ) -> tuple[NormalizedCandidate, ...]:
+        candidates, _diagnostics = self.analyze_with_diagnostics(observation, html)
+        return candidates
+
+    def analyze_with_diagnostics(
+        self,
+        observation: SourceObservation,
+        html: bytes | str,
+    ) -> tuple[tuple[NormalizedCandidate, ...], dict[str, int | bool | str]]:
+        """Parse once and return both the candidates and the diagnostics.
+
+        Callers that need diagnostics for a failed extraction (``cli``)
+        previously parsed the same HTML twice -- once in ``analyze`` and
+        again in ``diagnostics`` -- paying the full parse cost twice for
+        exactly the largest, oddest articles. This keeps a single parse.
+        """
         if not observation.source_url:
-            return ()
-        text = html.decode("utf-8", errors="replace") if isinstance(html, bytes) else html
-        parser = _ArticleHTMLParser(observation.source_url)
-        parser.feed(text)
-        parser.close()
+            return (), {"html_bytes": 0, "external_links_found": 0, "storefront_links_found": 0}
+        text, parser = self._parse(observation, html)
         # One storefront URL can appear several times with different anchor
         # text (the Dead Age 2 article links the same GOG URL once as the
         # deadline sentence and once as "Dead Age 2｜GOG.com"). Keep only
@@ -210,7 +222,7 @@ class FourGamersArticleAnalyzer:
         offer_end_at = self._extract_offer_end_at(" ".join(parser.body_text), observation.observed_at)
         headline_titles = self._headline_titles(observation.raw_title or "")
         if not links:
-            return ()
+            return (), self._diagnostics_from(parser, text)
         results: list[NormalizedCandidate] = []
         seen: set[tuple[str, str]] = set()
         for url, anchor_text in links:
@@ -262,16 +274,31 @@ class FourGamersArticleAnalyzer:
             # A deadline mentioned in a multi-game article is not necessarily
             # shared. Keep it only when the article explicitly scopes it to all games.
             results = [replace(item, offer_end_at=None) for item in results]
-        return tuple(results)
+        return tuple(results), self._diagnostics_from(parser, text)
 
     def diagnostics(self, observation: SourceObservation, html: bytes | str) -> dict[str, int | bool | str]:
         """Return bounded, non-content diagnostics for failed article extraction."""
         if not observation.source_url:
             return {"html_bytes": 0, "external_links_found": 0, "storefront_links_found": 0}
+        text, parser = self._parse(observation, html)
+        return self._diagnostics_from(parser, text)
+
+    @staticmethod
+    def _parse(
+        observation: SourceObservation, html: bytes | str
+    ) -> tuple[str, _ArticleHTMLParser]:
+        """Decode the article once and feed it to a fresh parser."""
         text = html.decode("utf-8", errors="replace") if isinstance(html, bytes) else html
         parser = _ArticleHTMLParser(observation.source_url)
         parser.feed(text)
         parser.close()
+        return text, parser
+
+    @staticmethod
+    def _diagnostics_from(
+        parser: _ArticleHTMLParser, text: str
+    ) -> dict[str, int | bool | str]:
+        """Build the diagnostics dict from an already-parsed article."""
         storefront_links = 0
         for url, _label in parser.links:
             host = (urlparse(url).hostname or "").lower().removeprefix("www.")
