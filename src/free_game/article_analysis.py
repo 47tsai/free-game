@@ -26,6 +26,19 @@ _STORE_HOSTS = {
     "store.ubisoft.com": "ubisoft",
     "dlsite.com": "dlsite",
 }
+def platform_for_host(host: str) -> str | None:
+    """Map a storefront hostname to its platform slug, if recognized.
+
+    Suffix-matched like the article parser, so ``www.store.steampowered.com``
+    and ``store.steampowered.com`` both resolve to ``"steam"``. Unknown
+    hosts return None and callers keep the hostname as the identity.
+    """
+    normalized = (host or "").lower().removeprefix("www.").rstrip(".")
+    if not normalized:
+        return None
+    return _ArticleHTMLParser._platform(normalized)
+
+
 _GENERIC_LABELS = {
     "steam", "steam 商店", "epic games store", "epic games", "gog", "gog.com",
     "ubisoft", "ubisoft store", "dlsite", "立即領取", "前往商店",

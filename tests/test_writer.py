@@ -52,6 +52,15 @@ def candidate(**overrides):
     return NormalizedCandidate(**values)
 
 
+def test_fgc_cursor_round_trips_through_the_store():
+    writer = GitHubJsonWriter(MemoryStore())
+    assert writer.read_fgc_cursor() is None
+    writer.write_fgc_cursor("msg-42")
+    assert writer.read_fgc_cursor() == "msg-42"
+    writer.write_fgc_cursor("msg-43")
+    assert writer.read_fgc_cursor() == "msg-43"
+
+
 def test_writer_creates_one_complete_game_record():
     store = MemoryStore()
     result = GitHubJsonWriter(store).write_candidates([candidate()])

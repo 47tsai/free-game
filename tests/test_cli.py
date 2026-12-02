@@ -88,6 +88,21 @@ def test_collect_candidates_reports_article_when_store_signal_exists_but_extract
     }]
 
 
+def test_collect_candidates_failure_reason_keeps_error_message():
+    class FailingFetcher:
+        def fetch(self, url):
+            raise RuntimeError("boom 403 forbidden")
+
+    candidates, failures, skipped = collect_candidates(RSS, fetcher=FailingFetcher())
+    assert candidates == []
+    assert skipped == []
+    assert failures == [{
+        "article_id": "article-123",
+        "error": "article_fetch_or_analysis_failed",
+        "reason": "RuntimeError: boom 403 forbidden",
+    }]
+
+
 def test_ingest_command_writes_game_records_and_notifies(monkeypatch, capsys):
     candidate = NormalizedCandidate(
         source_key="4gamers:latest-news", platform="steam", external_product_id="785890",
@@ -131,12 +146,30 @@ def test_ingest_command_succeeds_when_only_non_offer_article_is_skipped(monkeypa
 
 def test_fgc_sync_updates_claims_and_notifies(monkeypatch, capsys):
     class FakeWriter:
+        def __init__(self):
+            self.cursor = "msg-0"
+            self.saved_cursor = None
+
+        def read_fgc_cursor(self):
+            return self.cursor
+
+        def write_fgc_cursor(self, cursor):
+            self.saved_cursor = cursor
+
         def sync_fgc_claims(self, claims):
             assert claims == [{"title": "Hexologic"}]
             return (1, 0), "sha"
-    monkeypatch.setattr("free_game.cli._make_writer", lambda: FakeWriter())
-    monkeypatch.setattr("free_game.cli.fetch_fgc_claims", lambda: [{"title": "Hexologic"}])
+
+    writer = FakeWriter()
+
+    def fake_fetch(*, since=None):
+        assert since == "msg-0"
+        return [{"title": "Hexologic"}], "msg-9"
+
+    monkeypatch.setattr("free_game.cli._make_writer", lambda: writer)
+    monkeypatch.setattr("free_game.cli.fetch_fgc_claims", fake_fetch)
     monkeypatch.setattr("free_game.cli._send_notifications", lambda writer: {"status": "success", "sent": 0, "skipped": 0, "failed": 0})
     assert main(["fgc-sync"]) == 0
     output = json.loads(capsys.readouterr().out)
     assert output["fgc_claims"] == 1
+    assert writer.saved_cursor == "msg-9"

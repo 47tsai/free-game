@@ -65,7 +65,9 @@ def collect_candidates(feed_payload: bytes | str, *, fetcher=None):
             failures.append({
                 "article_id": observation.external_id,
                 "error": "article_fetch_or_analysis_failed",
-                "reason": type(exc).__name__,
+                # Keep the message, not just the class name: "HTTPError"
+                # alone cannot tell a 403 from a timeout in the log.
+                "reason": f"{type(exc).__name__}: {str(exc)[:200] or 'no_error_message'}",
             })
     return candidates, failures, skipped
 
@@ -92,8 +94,13 @@ def main(argv: list[str] | None = None) -> int:
     try:
         writer = _make_writer()
         if args.command == "fgc-sync":
-            claims = fetch_fgc_claims()
+            cursor = writer.read_fgc_cursor()
+            claims, new_cursor = fetch_fgc_claims(since=cursor)
             stats, _ = writer.sync_fgc_claims(claims)
+            # Advance the cursor only after the sync built on this fetch
+            # succeeded; a failed run re-fetches the same window next time.
+            if new_cursor:
+                writer.write_fgc_cursor(new_cursor)
             notifications = _send_notifications(writer)
             print(json.dumps({"status": "partial_failure" if notifications["failed"] else "success", "fgc_claims": len(claims), "games_created": stats[0], "games_updated": stats[1], "notifications": notifications}, ensure_ascii=False))
             return 1 if notifications["failed"] else 0
