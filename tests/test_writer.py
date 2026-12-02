@@ -136,6 +136,35 @@ def test_fgc_claim_is_saved_and_matched_to_later_4gamers_game():
     assert games[0]["cover_image_url"] == "https://example.com/hexologic.jpg"
 
 
+def test_placeholder_keeps_claim_date_added_at_when_article_arrives():
+    # Reminder baseline is the claim date: when a placeholder created by
+    # an FGC claim later gains its 4Gamers article, added_at must stay at
+    # the claim date instead of resetting to the article arrival date.
+    store = MemoryStore()
+    writer = GitHubJsonWriter(store)
+    writer.sync_fgc_claims([{"platform": "steam", "external_product_id": "785890", "title": "Hexologic", "store_url": "https://store.steampowered.com/app/785890/Hexologic/", "claimed_at": "2026-11-27T23:10:37Z"}])
+    placeholder = store.documents[writer.GAMES_PATH]["records"][0]
+    placeholder["added_at"] = "2026-11-27T23:10:37Z"
+    writer.write_candidates([candidate()])
+    games = store.documents[writer.GAMES_PATH]["records"]
+    assert len(games) == 1
+    assert games[0]["article_url"].endswith("/hexologic")
+    assert games[0]["added_at"] == "2026-11-27T23:10:37Z"
+    assert games[0]["claim_status"] == "claimed"
+
+
+def test_merge_never_moves_added_at():
+    from free_game.writer import _merge_game
+
+    existing = {"id": "game_1", "added_at": "2026-11-27T23:10:37Z"}
+    merged = _merge_game(existing, {"added_at": "2026-11-30T00:00:00Z", "title": "New Title"})
+    assert merged["added_at"] == "2026-11-27T23:10:37Z"
+    assert merged["title"] == "New Title"
+    # A record with no added_at yet still gets one from the incoming write.
+    merged = _merge_game({"id": "game_2"}, {"added_at": "2026-11-30T00:00:00Z"})
+    assert merged["added_at"] == "2026-11-30T00:00:00Z"
+
+
 def test_manual_claim_state_is_not_overwritten_by_fgc_sync():
     store = MemoryStore()
     writer = GitHubJsonWriter(store)
@@ -204,8 +233,8 @@ def _ingest_gog(writer, store, *, title, external_id, source_id, added_at):
         source_external_id=source_id,
     )])
     game = next(item for item in store.documents[writer.GAMES_PATH]["records"] if item["external_product_id"] == external_id)
-    # update_game cannot move added_at (the merge guard keeps it once an
-    # article_url exists), so set it directly in the test store.
+    # update_game cannot move added_at (the merge guard keeps it once it
+    # is set), so set it directly in the test store.
     game["added_at"] = added_at
     return game
 

@@ -224,7 +224,12 @@ class GitHubJsonWriter:
                 "claimed_at": previous.get("claimed_at"),
                 "claim_source": previous.get("claim_source"),
                 "claim_notification_pending": previous.get("claim_notification_pending", False),
-                "added_at": previous.get("added_at") if previous.get("article_url") else now,
+                # Reminder baseline is the claim date: added_at is set once,
+                # when the game first appears (FGC claim or first ingestion),
+                # and never reset — not even when a placeholder later gains
+                # its article. (Previously a placeholder turning into a real
+                # record reset added_at to now, restarting the 24h clock.)
+                "added_at": previous.get("added_at") or now,
                 "reminder_last_sent_at": previous.get("reminder_last_sent_at"),
                 "created_at": previous.get("created_at", now),
                 "updated_at": now,
@@ -383,7 +388,11 @@ def _merge_game(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str,
         if key in {"claim_status", "claimed_at", "claim_source"} and existing.get("claim_status") == "claimed":
             if value in (None, "unclaimed"):
                 continue
-        if key == "added_at" and existing.get("article_url"):
+        # added_at is first-appearance only: once a record has one, no
+        # later write may move it, placeholder or not. This is the second
+        # layer behind write_candidates/sync_fgc_claims building the
+        # incoming value from the previous record.
+        if key == "added_at" and existing.get("added_at"):
             continue
         merged[key] = value
     return merged
