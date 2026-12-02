@@ -36,11 +36,15 @@ def collect_candidates(feed_payload: bytes | str, *, fetcher=None):
     for observation in observations:
         try:
             response = article_fetcher.fetch(observation.source_url)
-            extracted = analyzer.analyze(observation, response.body)
+            # One parse only: analyze_with_diagnostics returns the
+            # diagnostics built from the same parse, instead of parsing
+            # the HTML a second time when extraction comes up empty.
+            extracted, diagnostics = analyzer.analyze_with_diagnostics(
+                observation, response.body
+            )
             if extracted:
                 candidates.extend(extracted)
             else:
-                diagnostics = analyzer.diagnostics(observation, response.body)
                 # An article with no storefront-domain URL in any parsed
                 # href/src attribute is a non-offer news item the RSS keyword
                 # filter admitted (e.g. a Twitch Drops serial-code giveaway),

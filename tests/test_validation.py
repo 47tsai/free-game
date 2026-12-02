@@ -53,3 +53,15 @@ def test_no_duplicate_root_schema():
 def test_canonical_schema_includes_offer_end_at():
     schema = load_schema()
     assert "offer_end_at" in schema["$defs"]["Game"]["properties"]
+
+
+def test_load_schema_is_cached():
+    # The schema never changes during a run: repeated loads must not
+    # re-read the file and re-run check_schema every time.
+    assert load_schema() is load_schema()
+
+
+def test_load_schema_cache_can_be_cleared():
+    load_schema()
+    load_schema.cache_clear()
+    assert load_schema()["$schema"] == "https://json-schema.org/draft/2020-12/schema"

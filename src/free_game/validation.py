@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -12,8 +13,16 @@ SCHEMA_PATH = Path(__file__).resolve().parent / "schemas" / "collection.schema.j
 _FORMAT_CHECKER = FormatChecker()
 
 
+@lru_cache(maxsize=1)
 def load_schema(path: Path = SCHEMA_PATH) -> dict[str, Any]:
-    """Load and validate the canonical collection schema."""
+    """Load and validate the canonical collection schema.
+
+    The schema never changes during a run, so it is read and checked
+    once per path instead of on every validation call (previously each
+    ``validate_collection`` re-read the file and re-ran ``check_schema``,
+    including once per GitHub write/retry in ``writer._upsert``).
+    Tests that need a fresh load can call ``load_schema.cache_clear()``.
+    """
     with path.open("r", encoding="utf-8") as schema_file:
         schema = json.load(schema_file)
 

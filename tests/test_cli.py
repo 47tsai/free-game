@@ -173,3 +173,31 @@ def test_fgc_sync_updates_claims_and_notifies(monkeypatch, capsys):
     output = json.loads(capsys.readouterr().out)
     assert output["fgc_claims"] == 1
     assert writer.saved_cursor == "msg-9"
+
+
+def test_collect_candidates_parses_each_article_only_once(monkeypatch):
+    # Regression test for the double parse: collect_candidates used to
+    # call analyze() and then diagnostics(), feeding the same HTML to a
+    # fresh parser twice. A failing article is the worst case (the
+    # largest, oddest pages), so count feed() calls for one.
+    from free_game.article_analysis import _ArticleHTMLParser
+
+    calls = []
+    original_feed = _ArticleHTMLParser.feed
+
+    def counting_feed(self, data):
+        calls.append(1)
+        return original_feed(self, data)
+
+    monkeypatch.setattr(_ArticleHTMLParser, "feed", counting_feed)
+
+    class FakeFetcher:
+        def fetch(self, url):
+            body = b"<html><body>No storefront link</body></html>"
+            return HTTPFetchResponse(body, 200, url)
+
+    candidates, failures, skipped = collect_candidates(RSS, fetcher=FakeFetcher())
+    assert candidates == []
+    assert failures == []
+    assert len(skipped) == 1
+    assert len(calls) == 1

@@ -357,3 +357,27 @@ def test_ignores_non_steam_and_non_widget_iframes():
     </body></html>
     """
     assert FourGamersArticleAnalyzer().analyze(observation(), html) == ()
+
+
+def test_analyze_with_diagnostics_matches_standalone_diagnostics():
+    html = '<html><head><meta property="og:image" content="https://cdn.example.com/cover.jpg"></head><body>No storefront link</body></html>'
+    analyzer = FourGamersArticleAnalyzer()
+    candidates, diagnostics = analyzer.analyze_with_diagnostics(observation(), html)
+    assert candidates == ()
+    assert diagnostics == analyzer.diagnostics(observation(), html)
+
+
+def test_analyze_with_diagnostics_returns_candidates_and_diagnostics():
+    html = """
+    <html><body>
+      <a href="https://store.steampowered.com/app/12345/example/">
+        Example Game
+      </a>
+    </body></html>
+    """
+    analyzer = FourGamersArticleAnalyzer()
+    candidates, diagnostics = analyzer.analyze_with_diagnostics(observation(), html)
+    assert candidates == analyzer.analyze(observation(), html)
+    assert len(candidates) == 1
+    assert diagnostics["external_links_found"] == 1
+    assert diagnostics["storefront_links_found"] == 1
