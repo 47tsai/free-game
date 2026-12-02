@@ -60,7 +60,9 @@ class DiscordWebhookSender:
             if isinstance(url, str) and url.startswith("https://"):
                 buttons.append({"type": 2, "style": 5, "label": label, "url": url})
         payload = {"allowed_mentions": {"parse": []}, "embeds": [embed]}
-        if kind == "new" and buttons:
+        # Claimed updates carry buttons too: a game with no article (an
+        # FGC-only claim) still gets its store link, just no article button.
+        if kind in {"new", "claimed"} and buttons:
             payload["components"] = [{"type": 1, "components": buttons}]
         request = Request(self.webhook_url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), method="POST", headers={"Content-Type": "application/json", "User-Agent": "FreeGameAggregator/0.1"})
         try:
@@ -108,7 +110,11 @@ class DiscordNotificationService:
                 self.sender.send_game(game, kind)
             except Exception as exc:
                 record["status"] = "failed"
-                record["last_error"] = str(exc)[:200] if isinstance(exc, DiscordDeliveryError) else "discord_delivery_outcome_unknown"
+                # Keep the original message: collapsing every unexpected
+                # error to "discord_delivery_outcome_unknown" made real
+                # failures undebuggable from the log.
+                message = str(exc)[:200]
+                record["last_error"] = message if message else type(exc).__name__
                 self.writer.write_notification(record)
                 notification_by_key[key] = record
                 failed += 1
@@ -121,15 +127,20 @@ class DiscordNotificationService:
             return True
 
         for game in games:
-            if not isinstance(game, dict) or not game.get("article_url"):
+            if not isinstance(game, dict):
                 continue
             game_id = game.get("id")
             if not isinstance(game_id, str) or game_id in hidden_set:
                 continue
+            # A game with no article_url is an FGC-only claim: it never gets
+            # a "new offer" card (there is no article to link), but it must
+            # still get its claimed notification — previously the loop
+            # skipped it entirely and its pending flag never cleared.
+            has_article = bool(game.get("article_url"))
             new_key = f"new_game:{game_id}:discord"
             was_announced = notification_by_key.get(new_key, {}).get("status") == "sent"
             sent_new_now = False
-            if not was_announced and new_key not in known:
+            if has_article and not was_announced and new_key not in known:
                 sent_new_now = deliver(game, "new", new_key, "new_offer")
             if game.get("claim_notification_pending"):
                 if was_announced:
@@ -141,7 +152,17 @@ class DiscordNotificationService:
                         self.writer.update_game(game_id, {"claim_notification_pending": False})
                 elif sent_new_now:
                     self.writer.update_game(game_id, {"claim_notification_pending": False})
-            if game.get("claim_status", "unclaimed") != "claimed":
+                elif not has_article:
+                    # FGC-only: no announcement will ever come, so send the
+                    # claimed update directly (store link only, no article
+                    # button) and clear pending once it is actually sent.
+                    claim_key = f"claimed:{game_id}:{game.get('claimed_at') or 'claimed'}:discord"
+                    claim_sent = notification_by_key.get(claim_key, {}).get("status") == "sent"
+                    if not claim_sent and claim_key not in known:
+                        claim_sent = deliver(game, "claimed", claim_key, "offer_updated")
+                    if claim_sent:
+                        self.writer.update_game(game_id, {"claim_notification_pending": False})
+            if has_article and game.get("claim_status", "unclaimed") != "claimed":
                 added = _parse_time(game.get("added_at") or game.get("created_at"))
                 last = _parse_time(game.get("reminder_last_sent_at"))
                 if added and current >= added + timedelta(hours=24) and (last is None or current >= last + timedelta(hours=24)):

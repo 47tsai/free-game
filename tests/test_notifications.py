@@ -105,6 +105,45 @@ def test_already_announced_game_sends_short_claimed_update_next_run():
 
 
 
+def test_fgc_only_claimed_game_gets_claimed_notice_and_clears_pending():
+    # A game with no article_url (FGC-only claim) used to be skipped
+    # entirely, so its pending flag never cleared. It gets the short
+    # claimed notice (store link only, no article button) instead.
+    store = MemoryStore()
+    game = store.documents[GitHubJsonWriter.GAMES_PATH]["records"][0]
+    game.update({
+        "article_url": None,
+        "claim_status": "claimed",
+        "claimed_at": "2026-11-04T00:00:00Z",
+        "claim_notification_pending": True,
+    })
+    sender = FakeSender()
+    summary = DiscordNotificationService(GitHubJsonWriter(store), sender).process_games(now=datetime(2026, 11, 4, 2, tzinfo=timezone.utc))
+    assert summary.sent == 1
+    assert sender.calls == [("game_123", "claimed")]
+    assert store.documents[GitHubJsonWriter.GAMES_PATH]["records"][0]["claim_notification_pending"] is False
+
+
+def test_unclaimed_game_without_article_sends_nothing():
+    store = MemoryStore()
+    game = store.documents[GitHubJsonWriter.GAMES_PATH]["records"][0]
+    game.update({"article_url": None, "added_at": "2026-11-01T00:00:00Z"})
+    sender = FakeSender()
+    summary = DiscordNotificationService(GitHubJsonWriter(store), sender).process_games(now=datetime(2026, 11, 4, 1, tzinfo=timezone.utc))
+    assert summary.sent == 0
+    assert sender.calls == []
+
+
+def test_unexpected_delivery_error_keeps_original_message():
+    store = MemoryStore()
+    sender = FakeSender(ValueError("kaboom"))
+    service = DiscordNotificationService(GitHubJsonWriter(store), sender)
+    summary = service.process_games(now=datetime(2026, 11, 4, 1, tzinfo=timezone.utc))
+    assert summary.failed == 2
+    records = store.documents[GitHubJsonWriter.NOTIFICATIONS_PATH]["records"]
+    assert all(item["last_error"] == "kaboom" for item in records)
+
+
 def test_hidden_game_is_excluded_from_all_discord_notifications():
     store = MemoryStore()
     store.documents["data/catalog/hidden-games.json"] = {

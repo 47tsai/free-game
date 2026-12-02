@@ -15,6 +15,7 @@ from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 from free_game.adapters.base import NormalizedCandidate
+from free_game.http_retry import is_retryable_status, retry_delay_seconds
 from free_game.validation import validate_collection
 
 _ID_NAMESPACE = uuid.UUID("a53b3d7c-cd0a-4d1e-96df-7d36e5e1d80f")
@@ -49,7 +50,7 @@ class CollectionStore(Protocol):
 class GitHubContentsStore:
     """Minimal GitHub Contents API client. Never exposes its token in errors."""
 
-    def __init__(self, repository: str, token: str, *, branch: str = "main", timeout_seconds: float = 20.0) -> None:
+    def __init__(self, repository: str, token: str, *, branch: str = "main", timeout_seconds: float = 20.0, sleep_fn=None) -> None:
         if "/" not in repository or not token:
             raise ValueError("repository owner/name and token are required")
         if timeout_seconds <= 0:
@@ -58,6 +59,7 @@ class GitHubContentsStore:
         self._token = token
         self.branch = branch
         self.timeout_seconds = timeout_seconds
+        self._sleep = sleep_fn or time.sleep
 
     def _request(self, method: str, path: str, payload: dict[str, Any] | None = None):
         url = "https://api.github.com/repos/" + self.repository + "/contents/" + quote(path, safe="/")
@@ -71,13 +73,22 @@ class GitHubContentsStore:
         if body is not None:
             headers["Content-Type"] = "application/json"
         request = Request(url, data=body, headers=headers, method=method)
-        try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
-                return response.status, response.read()
-        except HTTPError as exc:
-            return exc.code, exc.read()
-        except URLError:
-            raise ContentsStoreError("github_contents_network_error") from None
+        # GET only: a read is idempotent, so transient 429/5xx and transport
+        # errors are retried. Writes (PUT) are never auto-retried.
+        attempts = 3 if method == "GET" else 1
+        for attempt in range(attempts):
+            try:
+                with urlopen(request, timeout=self.timeout_seconds) as response:
+                    return response.status, response.read()
+            except HTTPError as exc:
+                if method != "GET" or attempt >= attempts - 1 or not is_retryable_status(exc.code):
+                    return exc.code, exc.read()
+                self._sleep(retry_delay_seconds(attempt, exc.headers))
+            except URLError:
+                if method != "GET" or attempt >= attempts - 1:
+                    raise ContentsStoreError("github_contents_network_error") from None
+                self._sleep(retry_delay_seconds(attempt))
+        raise ContentsStoreError("github_contents_network_error")
 
     def read(self, path: str) -> StoredCollection:
         status, body = self._request("GET", path)
@@ -137,6 +148,26 @@ class NotificationWriteResult:
 class GitHubJsonWriter:
     GAMES_PATH = "data/catalog/games.json"
     NOTIFICATIONS_PATH = "data/operations/notifications.json"
+    FGC_CURSOR_PATH = "data/operations/fgc-cursor.json"
+
+    def read_fgc_cursor(self) -> str | None:
+        """Return the saved ntfy message id to resume FGC sync from, if any."""
+        document = self.store.read(self.FGC_CURSOR_PATH).document
+        cursor = document.get("cursor")
+        return cursor if isinstance(cursor, str) and cursor.strip() else None
+
+    def write_fgc_cursor(self, cursor: str) -> None:
+        """Persist the newest ntfy message id seen by a successful fetch.
+
+        Only call after the fetch (and the claim sync built on it) succeeded:
+        advancing the cursor past messages that were never processed would
+        silently drop claims.
+        """
+        stored = self.store.read(self.FGC_CURSOR_PATH)
+        document = dict(stored.document)
+        document["cursor"] = cursor
+        document["updated_at"] = _now()
+        self.store.write(self.FGC_CURSOR_PATH, document, stored.sha)
 
     def __init__(self, store: CollectionStore, *, max_conflict_retries: int = 3) -> None:
         if max_conflict_retries < 0:
@@ -193,7 +224,12 @@ class GitHubJsonWriter:
                 "claimed_at": previous.get("claimed_at"),
                 "claim_source": previous.get("claim_source"),
                 "claim_notification_pending": previous.get("claim_notification_pending", False),
-                "added_at": previous.get("added_at") if previous.get("article_url") else now,
+                # Reminder baseline is the claim date: added_at is set once,
+                # when the game first appears (FGC claim or first ingestion),
+                # and never reset — not even when a placeholder later gains
+                # its article. (Previously a placeholder turning into a real
+                # record reset added_at to now, restarting the 24h clock.)
+                "added_at": previous.get("added_at") or now,
                 "reminder_last_sent_at": previous.get("reminder_last_sent_at"),
                 "created_at": previous.get("created_at", now),
                 "updated_at": now,
@@ -352,7 +388,11 @@ def _merge_game(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str,
         if key in {"claim_status", "claimed_at", "claim_source"} and existing.get("claim_status") == "claimed":
             if value in (None, "unclaimed"):
                 continue
-        if key == "added_at" and existing.get("article_url"):
+        # added_at is first-appearance only: once a record has one, no
+        # later write may move it, placeholder or not. This is the second
+        # layer behind write_candidates/sync_fgc_claims building the
+        # incoming value from the previous record.
+        if key == "added_at" and existing.get("added_at"):
             continue
         merged[key] = value
     return merged

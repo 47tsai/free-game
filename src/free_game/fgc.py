@@ -9,9 +9,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from free_game.article_analysis import FourGamersArticleAnalyzer
+from free_game.article_analysis import FourGamersArticleAnalyzer, platform_for_host
+from free_game.http_retry import call_with_get_retry
 
-_TOPIC_URL = "https://ntfy.sh/47tsai-fgc/json?poll=1&since=24h"
+_TOPIC_URL = "https://ntfy.sh/47tsai-fgc/json?poll=1"
+_DEFAULT_SINCE = "24h"
 _HEADER = re.compile(r"^\s*\*\*([^*]+)\*\*\s*\([^)]*\):\s*$")
 _ITEM = re.compile(r"^\s*[•*\-]\s*\*\*\[([^]]+)\]\((https://[^)]+)\)\*\*\s*:\s*(claimed)\s*$", re.I)
 _PLATFORM_HOSTS = {
@@ -28,6 +30,17 @@ _GENERIC_PATH_SEGMENTS = {
     "product", "catalog", "search",
 }
 _LOCALE_SEGMENT = re.compile(r"^[a-z]{2}(?:-[a-z]{2})?$")
+
+
+def _normalize_platform(hostname: str) -> str:
+    """Resolve a store URL hostname to the canonical platform slug.
+
+    ``store.steampowered.com`` (with or without ``www.``) becomes
+    ``"steam"`` so a claim without a ``**Steam**`` header computes the
+    same game id as the ingested article. Unrecognized hosts are kept
+    verbatim as the identity, as before.
+    """
+    return platform_for_host(hostname) or hostname
 
 
 def _external_product_id_or_none(platform: str, path: str) -> str | None:
@@ -71,7 +84,7 @@ def parse_fgc_messages(payload: str | bytes) -> list[dict]:
                 continue
             title, url, _ = item.groups()
             parsed = urlparse(url)
-            item_platform = platform or (parsed.hostname or "").lower().removeprefix("www.")
+            item_platform = platform or _normalize_platform(parsed.hostname or "")
             if not item_platform:
                 continue
             title = title.strip()
@@ -101,15 +114,70 @@ def parse_fgc_messages(payload: str | bytes) -> list[dict]:
     return list(claims.values())
 
 
-def fetch_fgc_claims(*, timeout_seconds: float = 20.0) -> list[dict]:
-    request = Request(_TOPIC_URL, headers={"Accept": "application/x-ndjson", "User-Agent": "FreeGameAggregator/0.1"})
-    try:
+def last_message_id(payload: str | bytes) -> str | None:
+    """Return the id of the newest ntfy message in a payload, if any.
+
+    This is the persistent cursor: the next fetch asks for messages
+    ``since`` this id, so a run interrupted for more than 24 hours no
+    longer loses claims the way the old fixed ``since=24h`` did.
+    """
+    text = payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else payload
+    last_id = None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict):
+            event_id = event.get("id")
+            if isinstance(event_id, str) and event_id:
+                last_id = event_id
+    return last_id
+
+
+def _fetch_once(*, since: str, timeout_seconds: float, sleep_fn) -> tuple[list[dict], str | None]:
+    url = _TOPIC_URL + "&since=" + since
+    request = Request(url, headers={"Accept": "application/x-ndjson", "User-Agent": "FreeGameAggregator/0.1"})
+
+    def _read_payload() -> bytes:
+        # Raw HTTPError/URLError must reach call_with_get_retry so it can
+        # retry transient failures; they are mapped to FGCError below.
         with urlopen(request, timeout=timeout_seconds) as response:
-            payload = response.read(2_000_001)
+            return response.read(2_000_001)
+
+    # GET only: safe to retry transient 429/5xx and transport errors.
+    try:
+        payload = call_with_get_retry(
+            _read_payload,
+            sleep_fn=sleep_fn,
+        )
     except HTTPError as exc:
         raise FGCError(f"ntfy_http_{exc.code}") from None
     except URLError:
         raise FGCError("ntfy_network_error") from None
     if len(payload) > 2_000_000:
+        # Truncated read: raise without a cursor so the caller does not
+        # advance past messages it never saw.
         raise FGCError("ntfy_response_too_large")
-    return parse_fgc_messages(payload)
+    return parse_fgc_messages(payload), last_message_id(payload)
+
+
+def fetch_fgc_claims(*, timeout_seconds: float = 20.0, since: str | None = None, sleep_fn=None) -> tuple[list[dict], str | None]:
+    """Fetch FGC claims and the cursor for the next fetch.
+
+    ``since`` is a previously saved ntfy message id; without one the
+    historical ``since=24h`` window is used. Returns ``(claims, cursor)``;
+    ``cursor`` is None when the topic had no messages. A stale message id
+    (ntfy only keeps messages ~12h, so a 400/404 means the cursor aged
+    out) falls back to the 24h window once instead of failing the run.
+    """
+    cursor = since or _DEFAULT_SINCE
+    try:
+        return _fetch_once(since=cursor, timeout_seconds=timeout_seconds, sleep_fn=sleep_fn)
+    except FGCError as exc:
+        if since and str(exc) in {"ntfy_http_400", "ntfy_http_404"}:
+            return _fetch_once(since=_DEFAULT_SINCE, timeout_seconds=timeout_seconds, sleep_fn=sleep_fn)
+        raise
