@@ -98,10 +98,10 @@
     {
       "added_at": "2026-12-03T10:01:36.039568Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83701/gog-overclocked-a-history-of-violence-free-for-72-hours",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-03T15:03:59.688Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/c09c05c8-c2b8-4b2a-814f-20858dfe2d03.jpg",
       "created_at": "2026-12-03T10:01:36.039568Z",
       "external_product_id": "overclocked_a_history_of_violence",
@@ -112,7 +112,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.gog.com/en/game/overclocked_a_history_of_violence",
       "title": "Overclocked: A History of Violence",
-      "updated_at": "2026-12-03T10:01:36.039568Z"
+      "updated_at": "2026-12-03T15:03:59.688Z"
     },
     {
       "added_at": "2026-11-26T22:01:23.496345Z",
@@ -381,5 +381,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:01:36.244461Z"
+  "updated_at": "2026-12-03T15:03:59.688Z"
 }
