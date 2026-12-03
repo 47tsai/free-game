@@ -96,6 +96,25 @@
       "updated_at": "2026-11-26T12:02:29.729463Z"
     },
     {
+      "added_at": "2026-12-03T10:01:36.039568Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83701/gog-overclocked-a-history-of-violence-free-for-72-hours",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/c09c05c8-c2b8-4b2a-814f-20858dfe2d03.jpg",
+      "created_at": "2026-12-03T10:01:36.039568Z",
+      "external_product_id": "overclocked_a_history_of_violence",
+      "id": "game_65fb97f4-253a-55b1-b03e-be1e23bee985",
+      "normalized_title": "overclocked a history of violence",
+      "offer_end_at": null,
+      "platform": "gog",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.gog.com/en/game/overclocked_a_history_of_violence",
+      "title": "Overclocked: A History of Violence",
+      "updated_at": "2026-12-03T10:01:36.039568Z"
+    },
+    {
       "added_at": "2026-11-26T22:01:23.496345Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83537/bread-and-fred-is-free-to-keep-on-epic-games-store-this-week",
       "claim_notification_pending": false,
@@ -323,6 +342,25 @@
       "updated_at": "2026-11-30T13:09:53.022550Z"
     },
     {
+      "added_at": "2026-12-03T10:01:36.039703Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83701/gog-overclocked-a-history-of-violence-free-for-72-hours",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/c09c05c8-c2b8-4b2a-814f-20858dfe2d03.jpg",
+      "created_at": "2026-12-03T10:01:36.039703Z",
+      "external_product_id": "339850",
+      "id": "game_e2d6ee19-923f-590f-b722-a5af3868baf9",
+      "normalized_title": "大多好評",
+      "offer_end_at": null,
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/339850/Overclocked_A_History_of_Violence/",
+      "title": "大多好評",
+      "updated_at": "2026-12-03T10:01:36.039703Z"
+    },
+    {
       "added_at": "2026-11-27T22:01:23.881290Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83565/gog-dead-age-2-free-to-claim-limited-time",
       "claim_notification_pending": false,
@@ -343,5 +381,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T13:09:53.282775Z"
+  "updated_at": "2026-12-03T10:01:36.244461Z"
 }
