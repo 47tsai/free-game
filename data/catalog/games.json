@@ -39,6 +39,44 @@
       "updated_at": "2026-11-07T00:32:33.454840Z"
     },
     {
+      "added_at": "2026-12-04T04:01:26.293658Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83720/epic-games-holiday-free-games-2026-strange-antiquities-taiwan-region-lock",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/5a5567fe-6945-4e52-ad69-441dd474b599.jpg",
+      "created_at": "2026-12-04T04:01:26.293658Z",
+      "external_product_id": "hidden-around-the-world-android-11f5f3",
+      "id": "game_2171e1f7-2781-5f83-b308-cc814e8559d3",
+      "normalized_title": "mark of the deep",
+      "offer_end_at": null,
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/hidden-around-the-world-android-11f5f3",
+      "title": "Mark of the Deep",
+      "updated_at": "2026-12-04T04:01:26.293658Z"
+    },
+    {
+      "added_at": "2026-12-04T04:01:26.294358Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83720/epic-games-holiday-free-games-2026-strange-antiquities-taiwan-region-lock",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/5a5567fe-6945-4e52-ad69-441dd474b599.jpg",
+      "created_at": "2026-12-04T04:01:26.294358Z",
+      "external_product_id": "hidden-around-the-world-ios-4d0b8c",
+      "id": "game_2b999c6b-15a4-55fa-8b13-2b4c043ff2ba",
+      "normalized_title": "ios 僅限部分支援國家與地區",
+      "offer_end_at": null,
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/hidden-around-the-world-ios-4d0b8c",
+      "title": "iOS：僅限部分支援國家與地區",
+      "updated_at": "2026-12-04T04:01:26.294358Z"
+    },
+    {
       "added_at": "2026-11-18T10:01:33.180730Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83383/steam-the-ghost-of-solaris-free-to-paid",
       "claim_notification_pending": false,
@@ -248,6 +286,44 @@
       "updated_at": "2026-11-14T09:40:55.527573Z"
     },
     {
+      "added_at": "2026-12-04T04:01:26.293633Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83720/epic-games-holiday-free-games-2026-strange-antiquities-taiwan-region-lock",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/5a5567fe-6945-4e52-ad69-441dd474b599.jpg",
+      "created_at": "2026-12-04T04:01:26.293633Z",
+      "external_product_id": "epic-a14870546",
+      "id": "game_95e164d5-01cb-59a8-8b1b-081b3685a123",
+      "normalized_title": "egs 客服則指出",
+      "offer_end_at": null,
+      "platform": "epicgames.com",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.epicgames.com/help/epic-games-store-c-32735058/launcher-support-c-36403860/epic-a14870546",
+      "title": "EGS 客服則指出",
+      "updated_at": "2026-12-04T04:01:26.293633Z"
+    },
+    {
+      "added_at": "2026-12-04T04:01:26.293564Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83720/epic-games-holiday-free-games-2026-strange-antiquities-taiwan-region-lock",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/5a5567fe-6945-4e52-ad69-441dd474b599.jpg",
+      "created_at": "2026-12-04T04:01:26.293564Z",
+      "external_product_id": "2746185",
+      "id": "game_bbf4bfac-770e-5f45-9c20-aa27e12e5f88",
+      "normalized_title": "第四季開發者促銷行事曆",
+      "offer_end_at": null,
+      "platform": "forums.unrealengine.com",
+      "reminder_last_sent_at": null,
+      "store_url": "https://forums.unrealengine.com/t/2026-q4-promotional-guide-egs-promotions/2746185",
+      "title": "第四季開發者促銷行事曆",
+      "updated_at": "2026-12-04T04:01:26.293564Z"
+    },
+    {
       "added_at": "2026-11-10T16:01:27.441794Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83206/sadball-free-steam-game-delisting-soon",
       "claim_notification_pending": false,
@@ -381,5 +457,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:01:27.246724Z"
+  "updated_at": "2026-12-04T04:01:26.455969Z"
 }
