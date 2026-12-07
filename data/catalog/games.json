@@ -305,6 +305,25 @@
       "updated_at": "2026-12-04T04:01:26.293633Z"
     },
     {
+      "added_at": "2026-12-07T22:01:31.031461Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83783/scifi-sandbox-shooter-julai-available-to-keep-for-free-on-egs",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/bd42b264-4a96-4ce2-8941-6dcd99faa6e9.jpg",
+      "created_at": "2026-12-07T22:01:31.031461Z",
+      "external_product_id": "julai-03ca17",
+      "id": "game_aabcf116-4052-5370-9819-2846a368567f",
+      "normalized_title": "julai",
+      "offer_end_at": null,
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/julai-03ca17",
+      "title": "Julai",
+      "updated_at": "2026-12-07T22:01:31.031461Z"
+    },
+    {
       "added_at": "2026-12-07T14:38:21.552814Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83781/steam-free-animal-adventure-golden-egg-update-going-paid-party-game",
       "claim_notification_pending": false,
@@ -397,6 +416,25 @@
       "store_url": "https://store.epicgames.com/p/good-morning-human-6d0b45",
       "title": "GMH - Good Morning Human",
       "updated_at": "2026-11-08T10:52:15.855219Z"
+    },
+    {
+      "added_at": "2026-12-07T22:01:31.031338Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83784/epic-games-store-free-giveaway-3d-top-down-tank-shooter-zi-available-to-keep-for-free",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/cfad849c-b375-43b7-a3d2-f44d57dab905.jpg",
+      "created_at": "2026-12-07T22:01:31.031338Z",
+      "external_product_id": "next-game-c139be",
+      "id": "game_cd46dd06-0dc5-5fdc-ad8b-b863fb65e8fd",
+      "normalized_title": "zi",
+      "offer_end_at": null,
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/next-game-c139be",
+      "title": "Zi",
+      "updated_at": "2026-12-07T22:01:31.031338Z"
     },
     {
       "added_at": "2026-11-19T22:01:18.175061Z",
@@ -495,5 +533,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:38:21.885985Z"
+  "updated_at": "2026-12-07T22:01:31.401903Z"
 }
