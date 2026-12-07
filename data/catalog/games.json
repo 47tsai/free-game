@@ -439,10 +439,10 @@
     {
       "added_at": "2026-12-07T10:01:27.795191Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83773/steam-free-tetsudou-nippon-limited-special-edition-zui-ki-mascon-pro-delisting-december-11",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-07T10:06:27.208Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/108661cf-edb7-44e3-be18-fc6fd2c94ff9.jpg",
       "created_at": "2026-12-07T10:01:27.795191Z",
       "external_product_id": "20199",
@@ -453,7 +453,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://kibidango.com/projects/2772/reports/20199",
       "title": "群眾募資達標紀念獎勵",
-      "updated_at": "2026-12-07T10:01:27.795191Z"
+      "updated_at": "2026-12-07T10:06:27.208Z"
     },
     {
       "added_at": "2026-11-27T22:01:23.881290Z",
@@ -476,5 +476,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T10:01:27.981543Z"
+  "updated_at": "2026-12-07T10:06:27.208Z"
 }
