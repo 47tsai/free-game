@@ -307,7 +307,7 @@
     {
       "added_at": "2026-12-07T22:01:31.031461Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83783/scifi-sandbox-shooter-julai-available-to-keep-for-free-on-egs",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-09T10:43:37.082Z",
@@ -321,7 +321,7 @@
       "reminder_last_sent_at": "2026-12-09T04:01:24.703457Z",
       "store_url": "https://store.epicgames.com/p/julai-03ca17",
       "title": "Julai",
-      "updated_at": "2026-12-09T10:43:37.082Z"
+      "updated_at": "2026-12-09T16:01:27.498653Z"
     },
     {
       "added_at": "2026-12-07T14:38:21.552814Z",
@@ -533,5 +533,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T10:43:41.233Z"
+  "updated_at": "2026-12-09T16:01:27.696286Z"
 }
