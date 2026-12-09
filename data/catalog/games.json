@@ -496,10 +496,10 @@
     {
       "added_at": "2026-12-09T22:01:25.704711Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83842/call-of-juarez-gunslinger-is-free-on-steam",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-09T23:47:31.662Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/2e399116-f1c6-47c3-ab9f-1797c3a0c1f0.jpg",
       "created_at": "2026-12-09T22:01:25.704711Z",
       "external_product_id": "204450",
@@ -510,7 +510,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/204450/",
       "title": "Call of Juarez: Gunslinger",
-      "updated_at": "2026-12-09T22:01:25.704711Z"
+      "updated_at": "2026-12-09T23:47:31.662Z"
     },
     {
       "added_at": "2026-12-07T10:01:27.795191Z",
@@ -552,5 +552,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T22:01:25.943009Z"
+  "updated_at": "2026-12-09T23:47:31.662Z"
 }
