@@ -494,6 +494,25 @@
       "updated_at": "2026-12-03T10:01:36.039703Z"
     },
     {
+      "added_at": "2026-12-09T22:01:25.704711Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83842/call-of-juarez-gunslinger-is-free-on-steam",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/2e399116-f1c6-47c3-ab9f-1797c3a0c1f0.jpg",
+      "created_at": "2026-12-09T22:01:25.704711Z",
+      "external_product_id": "204450",
+      "id": "game_eac39bce-5728-54e2-846a-1e40cb551a78",
+      "normalized_title": "call of juarez gunslinger",
+      "offer_end_at": "2026-12-12T02:00:00+08:00",
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/204450/",
+      "title": "Call of Juarez: Gunslinger",
+      "updated_at": "2026-12-09T22:01:25.704711Z"
+    },
+    {
       "added_at": "2026-12-07T10:01:27.795191Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83773/steam-free-tetsudou-nippon-limited-special-edition-zui-ki-mascon-pro-delisting-december-11",
       "claim_notification_pending": false,
@@ -533,5 +552,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T16:01:38.717938Z"
+  "updated_at": "2026-12-09T22:01:25.943009Z"
 }
