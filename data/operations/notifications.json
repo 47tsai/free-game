@@ -309,8 +309,8 @@
       "idempotency_key": "reminder:game_aabcf116-4052-5370-9819-2846a368567f:1:discord",
       "last_error": null,
       "notification_type": "deadline_reminder",
-      "sent_at": null,
-      "status": "pending"
+      "sent_at": "2026-12-09T04:01:27.367185Z",
+      "status": "sent"
     },
     {
       "attempt_count": 1,
@@ -638,5 +638,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T04:01:25.731141Z"
+  "updated_at": "2026-12-09T04:01:27.642459Z"
 }
