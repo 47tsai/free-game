@@ -420,7 +420,7 @@
     {
       "added_at": "2026-12-07T22:01:31.031338Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83784/epic-games-store-free-giveaway-3d-top-down-tank-shooter-zi-available-to-keep-for-free",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-09T10:43:41.233Z",
@@ -434,7 +434,7 @@
       "reminder_last_sent_at": "2026-12-09T04:01:24.703457Z",
       "store_url": "https://store.epicgames.com/p/next-game-c139be",
       "title": "Zi",
-      "updated_at": "2026-12-09T10:43:41.233Z"
+      "updated_at": "2026-12-09T16:01:38.468719Z"
     },
     {
       "added_at": "2026-11-19T22:01:18.175061Z",
@@ -533,5 +533,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T16:01:27.696286Z"
+  "updated_at": "2026-12-09T16:01:38.717938Z"
 }
