@@ -318,10 +318,10 @@
       "normalized_title": "julai",
       "offer_end_at": null,
       "platform": "epic",
-      "reminder_last_sent_at": null,
+      "reminder_last_sent_at": "2026-12-09T04:01:24.703457Z",
       "store_url": "https://store.epicgames.com/p/julai-03ca17",
       "title": "Julai",
-      "updated_at": "2026-12-07T22:01:31.031461Z"
+      "updated_at": "2026-12-09T04:01:29.400530Z"
     },
     {
       "added_at": "2026-12-07T14:38:21.552814Z",
@@ -533,5 +533,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-08T16:01:33.585938Z"
+  "updated_at": "2026-12-09T04:01:29.654722Z"
 }
