@@ -326,10 +326,10 @@
     {
       "added_at": "2026-12-07T14:38:21.552814Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83781/steam-free-animal-adventure-golden-egg-update-going-paid-party-game",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-09T09:39:34.153Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/f5d5d231-1cf9-46cb-b58e-7423b1d75c1d.jpg",
       "created_at": "2026-12-07T14:38:21.552814Z",
       "external_product_id": "2987320",
@@ -340,7 +340,7 @@
       "reminder_last_sent_at": "2026-12-08T16:01:26.344667Z",
       "store_url": "https://store.steampowered.com/app/2987320/",
       "title": "Animal Adventure",
-      "updated_at": "2026-12-08T16:01:33.336934Z"
+      "updated_at": "2026-12-09T09:39:34.153Z"
     },
     {
       "added_at": "2026-12-04T04:01:26.293564Z",
@@ -533,5 +533,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T04:01:35.576007Z"
+  "updated_at": "2026-12-09T09:39:34.153Z"
 }
