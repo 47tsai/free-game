@@ -477,7 +477,7 @@
     {
       "added_at": "2026-12-10T10:01:29.348492Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83818/farmer-pug-dash-steam-free-game-becomes-paid-december-24-2026",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-10T12:38:17.909Z",
@@ -491,7 +491,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/1282110/",
       "title": "逃脫計畫",
-      "updated_at": "2026-12-10T12:38:17.909Z"
+      "updated_at": "2026-12-10T16:01:44.666242Z"
     },
     {
       "added_at": "2026-11-30T10:01:35.249473Z",
@@ -590,5 +590,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:01:36.908162Z"
+  "updated_at": "2026-12-10T16:01:44.994925Z"
 }
