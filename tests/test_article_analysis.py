@@ -380,6 +380,87 @@ def test_untitled_links_are_skipped_when_title_count_does_not_match():
     assert result == ()
 
 
+def test_dlc_only_article_83848_yields_no_candidates_and_is_flagged():
+    # Regression: 4Gamers article 83848 offers only the Dave the Diver
+    # Godzilla DLC. Its 3 Steam widget iframes are untitled (and 3 titles
+    # do not match 1 headline title), and its 3 console anchors are
+    # filtered out by the DLC check, so nothing is extracted. The article
+    # must be flagged dlc_only so cli.py can skip it instead of failing
+    # the run (DLC does not enter the catalog, per Chi 2026-12-10).
+    html = """
+    <html><body>
+      <p>MINTROCKET 開發的《潛水員戴夫》與《哥吉拉》合作推出的 DLC「哥吉拉 Content Pack」將於 2026 年 12 月 31 日結束限時免費提供，從數位商店永久下架。</p>
+      <iframe src="https://store.steampowered.com/widget/2841140/" width="646" height="190"></iframe>
+      <p>PS4、PS5：前往台灣 PlayStation Store，進入 <a href="https://store.playstation.com/zh-hant-tw/product/UP8236-PPSA19115_00-0215443120330132">《潛水員戴夫》</a>，即可免費領取。</p>
+      <p>Nintendo Switch：可透過香港 Nintendo eShop 領取，前往 <a href="https://ec.nintendo.com/HK/zh/aocs/70050000049102">《潛水員戴夫》</a>，即可免費取得。</p>
+      <p>Xbox One、Xbox Series X|S：前往台灣 Microsoft Store，進入 <a href="https://www.xbox.com/zh-TW/games/store/content-pack/9nth8zldhj4m">《潛水員戴夫》</a>，即可免費領取。</p>
+      <p>另外，同樣預計於 12 月 31 日下架的還有「Ichiban's Holiday Content Pack」，但需要花錢另外購買，即將免費上架的是《深海迷航 2》聯動 DLC。</p>
+      <iframe src="https://store.steampowered.com/widget/3543180/" width="646" height="190"></iframe>
+      <iframe src="https://store.steampowered.com/widget/5246570/" width="646" height="190"></iframe>
+    </body></html>
+    """
+    analyzer = FourGamersArticleAnalyzer()
+    candidates, diagnostics = analyzer.analyze_with_diagnostics(
+        observation(
+            title="《潛水員戴夫》哥吉拉DLC限時免費至12月底 家機版玩家須手動領取",
+            url="https://www.4gamers.com.tw/news/detail/83848/dave-the-diver-godzilla-dlc-free-claim-console-ps5-switch-xbox-december-2026",
+        ),
+        html,
+    )
+
+    assert candidates == ()
+    assert diagnostics["dlc_only"] is True
+    assert diagnostics["external_links_found"] == 6
+    assert diagnostics["storefront_url_attributes_seen"] == 3
+
+
+def test_untitled_links_without_dlc_signal_are_not_flagged_dlc_only():
+    # Guard: untitled links alone must not be treated as DLC-only, or a
+    # real base-game extraction failure would be silently skipped.
+    html = """
+    <html><body>
+      <iframe src="https://store.steampowered.com/widget/1221830/" width="646" height="190"></iframe>
+      <iframe src="https://store.steampowered.com/widget/1282110/" width="646" height="190"></iframe>
+    </body></html>
+    """
+    _, diagnostics = FourGamersArticleAnalyzer().analyze_with_diagnostics(
+        observation(title="Steam限免：《農夫巴戈》將下架"),
+        html,
+    )
+
+    assert diagnostics["dlc_only"] is False
+
+
+def test_extracts_end_of_free_deadline_as_2359():
+    # Per Chi's 2026-12-10 approval: "將於 X月X日結束限時免費(提供)"
+    # is the last free day, so the deadline is 23:59 Taipei that day --
+    # deliberately different from the "X月X日起結束免費" phrasing, which
+    # is the first day it is no longer free and therefore 00:00.
+    html = """
+    <html><body>
+      <p>《Example Game》將於 2026 年 12 月 31 日結束限時免費提供。</p>
+      <a href="https://store.steampowered.com/app/12345/example/">Example Game</a>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(observation(), html)
+
+    assert len(result) == 1
+    assert result[0].offer_end_at.isoformat() == "2026-12-31T23:59:00+08:00"
+
+
+def test_ambiguous_end_of_free_2359_deadline_is_not_guessed():
+    html = """
+    <html><body>
+      <p>遊戲 A 將於 2026 年 12 月 30 日結束限時免費提供，遊戲 B 將於 2026 年 12 月 31 日結束限時免費提供。</p>
+      <a href="https://store.steampowered.com/app/12345/example/">Example Game</a>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(observation(), html)
+
+    assert len(result) == 1
+    assert result[0].offer_end_at is None
+
+
 def test_deadline_anchor_does_not_become_game_title():
     # Regression: 4Gamers article 83565 links the same GOG URL once as
     # the deadline sentence and once as "Dead Age 2｜GOG.com". The
@@ -417,7 +498,8 @@ def test_analyze_with_diagnostics_matches_standalone_diagnostics():
     analyzer = FourGamersArticleAnalyzer()
     candidates, diagnostics = analyzer.analyze_with_diagnostics(observation(), html)
     assert candidates == ()
-    assert diagnostics == analyzer.diagnostics(observation(), html)
+    assert diagnostics["dlc_only"] is False
+    assert {k: v for k, v in diagnostics.items() if k != "dlc_only"} == analyzer.diagnostics(observation(), html)
 
 
 def test_analyze_with_diagnostics_returns_candidates_and_diagnostics():
@@ -434,3 +516,4 @@ def test_analyze_with_diagnostics_returns_candidates_and_diagnostics():
     assert len(candidates) == 1
     assert diagnostics["external_links_found"] == 1
     assert diagnostics["storefront_links_found"] == 1
+    assert diagnostics["dlc_only"] is False
