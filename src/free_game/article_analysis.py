@@ -223,9 +223,26 @@ class FourGamersArticleAnalyzer:
         headline_titles = self._headline_titles(observation.raw_title or "")
         if not links:
             return (), self._diagnostics_from(parser, text)
+        # Multi-widget articles (e.g. 4Gamers 83818): Steam widget iframes
+        # have no anchor text, so their titles are empty. When the number of
+        # untitled storefront links exactly matches the number of 《...》
+        # titles in the RSS headline, map them in order (1st link <-> 1st
+        # title, 2nd <-> 2nd). Counts must match, otherwise keep the old
+        # behaviour (skip untitled links) to avoid mis-titling.
+        untitled_indices = [
+            idx for idx, (_url, anchor_text) in enumerate(links)
+            if not self._clean_name(anchor_text)
+            or self._is_deadline_like(self._clean_name(anchor_text))
+        ]
+        untitled_title_by_index: dict[int, str] = {}
+        if headline_titles and len(untitled_indices) == len(headline_titles):
+            untitled_title_by_index = {
+                idx: self._clean_name(headline_titles[i])
+                for i, idx in enumerate(untitled_indices)
+            }
         results: list[NormalizedCandidate] = []
         seen: set[tuple[str, str]] = set()
-        for url, anchor_text in links:
+        for link_index, (url, anchor_text) in enumerate(links):
             parsed = urlparse(url)
             host = (parsed.hostname or "").lower().removeprefix("www.")
             recognized_platform = _ArticleHTMLParser._platform(host)
@@ -237,6 +254,8 @@ class FourGamersArticleAnalyzer:
                 continue
             if not title and len(links) == 1 and len(headline_titles) == 1:
                 title = self._clean_name(headline_titles[0])
+            if not title:
+                title = untitled_title_by_index.get(link_index, "")
             if not title:
                 continue
             external_id = self._external_product_id(platform, parsed.path) if recognized_platform else None
@@ -266,14 +285,24 @@ class FourGamersArticleAnalyzer:
                     else ("unknown_storefront_platform",)
                 ),
             ))
-        if len(results) > 1 and not re.search(
-            r"(?:以下|上述|本篇|這|該)?\s*(?:兩|三|多)?款?\s*(?:遊戲|作品).{0,32}(?:皆|均|都|全部)"
-            r"|(?:所有|全部)(?:的)?\s*(?:遊戲|作品)",
-            " ".join(parser.body_text),
-        ):
+        if len(results) > 1:
+            body_joined = " ".join(parser.body_text)
+            shared_scope = bool(re.search(
+                r"(?:以下|上述|本篇|這|該)?\s*(?:兩|三|多)?款?\s*(?:遊戲|作品).{0,32}(?:皆|均|都|全部)"
+                r"|(?:所有|全部)(?:的)?\s*(?:遊戲|作品)",
+                body_joined,
+            ))
             # A deadline mentioned in a multi-game article is not necessarily
-            # shared. Keep it only when the article explicitly scopes it to all games.
-            results = [replace(item, offer_end_at=None) for item in results]
+            # shared. Keep it only when the article explicitly scopes it to
+            # all games, or when the same date-only end-of-free phrasing is
+            # stated once per game (e.g. 4Gamers 83818 states 12/24 for both
+            # games separately), which is independent evidence for each game.
+            per_game_end = (
+                offer_end_at is not None
+                and self._date_only_end_phrase_count(body_joined, offer_end_at) >= len(results)
+            )
+            if not shared_scope and not per_game_end:
+                results = [replace(item, offer_end_at=None) for item in results]
         return tuple(results), self._diagnostics_from(parser, text)
 
     def diagnostics(self, observation: SourceObservation, html: bytes | str) -> dict[str, int | bool | str]:
@@ -388,7 +417,56 @@ class FourGamersArticleAnalyzer:
                 continue
             matches.append(deadline)
         unique = list(dict.fromkeys(matches))
+        if len(unique) == 1:
+            return unique[0]
+        # User-approved (2026-12-10, Chi) relaxation, scoped to this
+        # phrasing only: "X月X日起結束免費 / 轉付費" states the day free
+        # play ends, with no clock time. Interpret it as 00:00 Taipei on
+        # that day -- the start of the day it stops being free. Other
+        # date-only deadlines are still not guessed (see
+        # test_ambiguous_or_date_only_deadline_is_not_guessed).
+        return FourGamersArticleAnalyzer._extract_date_only_end_at(article_text, observed_at)
+
+    @staticmethod
+    def _extract_date_only_end_at(article_text: str, observed_at: datetime) -> datetime | None:
+        """Extract a date-only end-of-free deadline, as 00:00 Taipei.
+
+        Only for the phrasing "<date>起結束免費 / 轉付費 / 結束限免".
+        Returns None unless exactly one unique date is found.
+        """
+        pattern = re.compile(
+            r"(?:(?P<year>20\d{2})\s*(?:年|/)\s*)?"
+            r"(?P<month>1[0-2]|0?[1-9])\s*(?:月|/)\s*"
+            r"(?P<day>3[01]|[12]\d|0?[1-9])\s*(?:日|號)?"
+            r"\s*起\s*(?:結束免費|轉付費|結束限免)"
+        )
+        local_tz = timezone(timedelta(hours=8))
+        deadlines: list[datetime] = []
+        for match in pattern.finditer(article_text):
+            year = int(match.group("year")) if match.group("year") else observed_at.astimezone(local_tz).year
+            try:
+                deadline = datetime(
+                    year, int(match.group("month")), int(match.group("day")),
+                    0, 0, tzinfo=local_tz,
+                )
+                if not match.group("year") and deadline <= observed_at.astimezone(local_tz):
+                    deadline = deadline.replace(year=year + 1)
+            except ValueError:
+                continue
+            deadlines.append(deadline)
+        unique = list(dict.fromkeys(deadlines))
         return unique[0] if len(unique) == 1 else None
+
+    @staticmethod
+    def _date_only_end_phrase_count(article_text: str, deadline: datetime | None) -> int:
+        """Count "<deadline date>起結束免費 / 轉付費 / 結束限免" mentions."""
+        if deadline is None:
+            return 0
+        pattern = re.compile(
+            rf"(?:20\d{{2}}\s*年\s*)?{deadline.month}\s*月\s*{deadline.day}\s*日"
+            r"\s*起\s*(?:結束免費|轉付費|結束限免)"
+        )
+        return len(pattern.findall(article_text))
 
     @staticmethod
     def _is_deadline_like(value: str) -> bool:

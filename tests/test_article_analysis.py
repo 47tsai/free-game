@@ -327,6 +327,59 @@ def test_extracts_steam_products_from_4gamers_steam_widget_iframes():
         assert result[0].verification_status == "candidate"
 
 
+def test_extracts_two_steam_products_from_multi_widget_article_83818():
+    # Regression: 4Gamers article 83818 has 2 Steam widget iframes and
+    # 2 《...》 titles in the RSS headline. The old fallback only applied
+    # when there was exactly 1 link and 1 title, so both games were
+    # skipped and the run failed with no_storefront_products_extracted.
+    # The article states both games end free on 2026-12-24 with no clock
+    # time; per Chi's 2026-12-10 approval, that phrasing is interpreted
+    # as 2026-12-24 00:00 Taipei.
+    html = """
+    <html><body>
+      <p>OneTonSkeleton 開發的《Farmer Pug Dash》將於 2026 年 12 月 24 日起結束免費遊玩，改以 2.99 美元的價格販售。</p>
+      <iframe src="https://store.steampowered.com/widget/1221830/" width="646" height="190"></iframe>
+      <p>同場加映《Escape Initiative》（逃脫計畫）也將在 12 月 24 日起結束免費遊玩，改以 7.99 美元的價格販售。</p>
+      <iframe src="https://store.steampowered.com/widget/1282110/" width="646" height="190"></iframe>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(
+        observation(
+            title="Steam限免：平台跑酷《農夫巴戈》與《逃脫計畫》兩款免費遊戲聖誕節前轉付費",
+            url="https://www.4gamers.com.tw/news/detail/83818/farmer-pug-dash-steam-free-game-becomes-paid-december-24-2026",
+        ),
+        html,
+    )
+
+    assert len(result) == 2
+    assert result[0].platform == "steam"
+    assert result[0].external_product_id == "1221830"
+    assert result[0].title == "農夫巴戈"
+    assert result[0].product_url == "https://store.steampowered.com/app/1221830/"
+    assert result[1].platform == "steam"
+    assert result[1].external_product_id == "1282110"
+    assert result[1].title == "逃脫計畫"
+    assert result[1].product_url == "https://store.steampowered.com/app/1282110/"
+    assert all(item.offer_end_at.isoformat() == "2026-12-24T00:00:00+08:00" for item in result)
+
+
+def test_untitled_links_are_skipped_when_title_count_does_not_match():
+    # Guard against mis-titling: 2 untitled widget links but only 1
+    # headline title must not be mapped to the wrong game.
+    html = """
+    <html><body>
+      <iframe src="https://store.steampowered.com/widget/1221830/" width="646" height="190"></iframe>
+      <iframe src="https://store.steampowered.com/widget/1282110/" width="646" height="190"></iframe>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(
+        observation(title="Steam限免：《農夫巴戈》將下架"),
+        html,
+    )
+
+    assert result == ()
+
+
 def test_deadline_anchor_does_not_become_game_title():
     # Regression: 4Gamers article 83565 links the same GOG URL once as
     # the deadline sentence and once as "Dead Age 2｜GOG.com". The
