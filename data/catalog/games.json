@@ -193,10 +193,10 @@
     {
       "added_at": "2026-12-10T22:01:26.629811Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83880/epic-games-store-holiday-giveaway-kicks-off-with-skull-and-bones-deluxe-edition-free-to-claim",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-10T22:29:43.501Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/850719c7-743a-4f96-877e-10c0dcc56add.jpg",
       "created_at": "2026-12-10T22:01:26.629811Z",
       "external_product_id": "skull-and-bones--deluxe-edition",
@@ -207,7 +207,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/skull-and-bones--deluxe-edition",
       "title": "Skull and Bones Deluxe Edition",
-      "updated_at": "2026-12-10T22:01:26.629811Z"
+      "updated_at": "2026-12-10T22:29:43.501Z"
     },
     {
       "added_at": "2026-12-10T10:01:29.348461Z",
@@ -609,5 +609,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T22:01:26.836846Z"
+  "updated_at": "2026-12-10T22:29:43.501Z"
 }
