@@ -42,6 +42,7 @@ def test_collect_candidates_skips_article_without_any_storefront_signal():
     assert skipped == [{
         "article_id": "article-123",
         "error": "no_storefront_signal",
+        "dlc_only": False,
         "html_bytes": len(b"<html><body>No storefront link</body></html>"),
         "external_links_found": 0,
         "storefront_links_found": 0,
@@ -72,6 +73,7 @@ def test_collect_candidates_reports_article_when_store_signal_exists_but_extract
     assert failures == [{
         "article_id": "article-123",
         "error": "no_storefront_products_extracted",
+        "dlc_only": False,
         "html_bytes": len(b'<html><body><a href="https://store.steampowered.com/app/785890/Hexologic/">\xe7\xab\x8b\xe5\x8d\xb3\xe9\xa0\x98\xe5\x8f\x96</a></body></html>'),
         "external_links_found": 1,
         "storefront_links_found": 1,
@@ -86,6 +88,34 @@ def test_collect_candidates_reports_article_when_store_signal_exists_but_extract
         "active_skip_tags": "",
         "skipped_anchor_contexts": "",
     }]
+
+
+def test_collect_candidates_skips_dlc_only_article():
+    # Regression: 4Gamers article 83848 offers only the Dave the Diver
+    # Godzilla DLC. DLC does not enter the catalog (Chi 2026-12-10), so
+    # the article is skipped and must not fail the run.
+    rss = """<rss><channel><item><title>《潛水員戴夫》哥吉拉DLC限時免費至12月底 家機版玩家須手動領取</title><link>https://www.4gamers.com.tw/news/detail/83848/dave-the-diver-godzilla-dlc-free-claim-console-ps5-switch-xbox-december-2026</link><guid>article-83848</guid><description>DLC</description></item></channel></rss>""".encode("utf-8")
+    class FakeFetcher:
+        def fetch(self, url):
+            body = """
+            <html><body>
+              <p>MINTROCKET 開發的《潛水員戴夫》與《哥吉拉》合作推出的 DLC「哥吉拉 Content Pack」將於 2026 年 12 月 31 日結束限時免費提供，從數位商店永久下架。</p>
+              <iframe src="https://store.steampowered.com/widget/2841140/" width="646" height="190"></iframe>
+              <p>PS4、PS5：進入 <a href="https://store.playstation.com/zh-hant-tw/product/UP8236-PPSA19115_00-0215443120330132">《潛水員戴夫》</a>，即可免費領取。</p>
+              <p>Nintendo Switch：前往 <a href="https://ec.nintendo.com/HK/zh/aocs/70050000049102">《潛水員戴夫》</a>，即可免費取得。</p>
+              <p>Xbox One、Xbox Series X|S：進入 <a href="https://www.xbox.com/zh-TW/games/store/content-pack/9nth8zldhj4m">《潛水員戴夫》</a>，即可免費領取。</p>
+              <iframe src="https://store.steampowered.com/widget/3543180/" width="646" height="190"></iframe>
+              <iframe src="https://store.steampowered.com/widget/5246570/" width="646" height="190"></iframe>
+            </body></html>
+            """.encode("utf-8")
+            return HTTPFetchResponse(body, 200, url)
+    candidates, failures, skipped = collect_candidates(rss, fetcher=FakeFetcher())
+    assert candidates == []
+    assert failures == []
+    assert len(skipped) == 1
+    assert skipped[0]["article_id"] == "article-83848"
+    assert skipped[0]["error"] == "dlc_only"
+    assert skipped[0]["dlc_only"] is True
 
 
 def test_collect_candidates_failure_reason_keeps_error_message():

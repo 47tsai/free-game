@@ -211,7 +211,7 @@ class FourGamersArticleAnalyzer:
         exactly the largest, oddest articles. This keeps a single parse.
         """
         if not observation.source_url:
-            return (), {"html_bytes": 0, "external_links_found": 0, "storefront_links_found": 0}
+            return (), {"html_bytes": 0, "external_links_found": 0, "storefront_links_found": 0, "dlc_only": False}
         text, parser = self._parse(observation, html)
         # One storefront URL can appear several times with different anchor
         # text (the Dead Age 2 article links the same GOG URL once as the
@@ -222,7 +222,9 @@ class FourGamersArticleAnalyzer:
         offer_end_at = self._extract_offer_end_at(" ".join(parser.body_text), observation.observed_at)
         headline_titles = self._headline_titles(observation.raw_title or "")
         if not links:
-            return (), self._diagnostics_from(parser, text)
+            diagnostics = self._diagnostics_from(parser, text)
+            diagnostics["dlc_only"] = False
+            return (), diagnostics
         # Multi-widget articles (e.g. 4Gamers 83818): Steam widget iframes
         # have no anchor text, so their titles are empty. When the number of
         # untitled storefront links exactly matches the number of 《...》
@@ -242,6 +244,16 @@ class FourGamersArticleAnalyzer:
             }
         results: list[NormalizedCandidate] = []
         seen: set[tuple[str, str]] = set()
+        # DLC-only articles (e.g. 4Gamers 83848, a Dave the Diver Godzilla
+        # DLC): every storefront link is either a DLC link filtered out by
+        # _is_dlc_candidate or an untitled link with no title to map to.
+        # Per Chi's 2026-12-10 decision, DLC does not enter the catalog, so
+        # such an article is skipped in cli.py instead of failing the run.
+        # At least one link must actually have been DLC-filtered; untitled
+        # links alone (e.g. a base-game widget whose title could not be
+        # resolved) stay a real extraction failure.
+        dlc_skipped = 0
+        untitled_skipped = 0
         for link_index, (url, anchor_text) in enumerate(links):
             parsed = urlparse(url)
             host = (parsed.hostname or "").lower().removeprefix("www.")
@@ -251,12 +263,14 @@ class FourGamersArticleAnalyzer:
             if title and self._is_deadline_like(title):
                 title = ""
             if title and self._is_dlc_candidate(title, " ".join(parser.body_text)):
+                dlc_skipped += 1
                 continue
             if not title and len(links) == 1 and len(headline_titles) == 1:
                 title = self._clean_name(headline_titles[0])
             if not title:
                 title = untitled_title_by_index.get(link_index, "")
             if not title:
+                untitled_skipped += 1
                 continue
             external_id = self._external_product_id(platform, parsed.path) if recognized_platform else None
             if not recognized_platform:
@@ -297,13 +311,24 @@ class FourGamersArticleAnalyzer:
             # all games, or when the same date-only end-of-free phrasing is
             # stated once per game (e.g. 4Gamers 83818 states 12/24 for both
             # games separately), which is independent evidence for each game.
+            # The same per-game counting applies to the 23:59 "將於...結束
+            # 限時免費" phrasing.
             per_game_end = (
                 offer_end_at is not None
-                and self._date_only_end_phrase_count(body_joined, offer_end_at) >= len(results)
+                and (
+                    self._date_only_end_phrase_count(body_joined, offer_end_at) >= len(results)
+                    or self._end_of_free_2359_phrase_count(body_joined, offer_end_at) >= len(results)
+                )
             )
             if not shared_scope and not per_game_end:
                 results = [replace(item, offer_end_at=None) for item in results]
-        return tuple(results), self._diagnostics_from(parser, text)
+        diagnostics = self._diagnostics_from(parser, text)
+        diagnostics["dlc_only"] = (
+            not results
+            and dlc_skipped > 0
+            and dlc_skipped + untitled_skipped == len(links)
+        )
+        return tuple(results), diagnostics
 
     def diagnostics(self, observation: SourceObservation, html: bytes | str) -> dict[str, int | bool | str]:
         """Return bounded, non-content diagnostics for failed article extraction."""
@@ -425,7 +450,58 @@ class FourGamersArticleAnalyzer:
         # that day -- the start of the day it stops being free. Other
         # date-only deadlines are still not guessed (see
         # test_ambiguous_or_date_only_deadline_is_not_guessed).
-        return FourGamersArticleAnalyzer._extract_date_only_end_at(article_text, observed_at)
+        date_only = FourGamersArticleAnalyzer._extract_date_only_end_at(article_text, observed_at)
+        if date_only is not None:
+            return date_only
+        # User-approved (2026-12-10, Chi), scoped to this phrasing only:
+        # "將於 X月X日結束限時免費(提供)" states the last day something
+        # is free, with no clock time. Interpret it as 23:59 Taipei on
+        # that day -- the end of the last free day. This is deliberately
+        # different from the "X月X日起結束免費" phrasing above, which is
+        # the first day it is no longer free and therefore 00:00.
+        return FourGamersArticleAnalyzer._extract_end_of_free_2359_at(article_text, observed_at)
+
+    @staticmethod
+    def _extract_end_of_free_2359_at(article_text: str, observed_at: datetime) -> datetime | None:
+        """Extract a date-only end-of-free deadline, as 23:59 Taipei.
+
+        Only for the phrasing "將於 / 於 <date> 結束限時免費(提供)".
+        Returns None unless exactly one unique date is found.
+        """
+        pattern = re.compile(
+            r"(?:將於|於)\s*"
+            r"(?:(?P<year>20\d{2})\s*(?:年|/)\s*)?"
+            r"(?P<month>1[0-2]|0?[1-9])\s*(?:月|/)\s*"
+            r"(?P<day>3[01]|[12]\d|0?[1-9])\s*(?:日|號)?"
+            r"\s*結束限時免費(?:提供)?"
+        )
+        local_tz = timezone(timedelta(hours=8))
+        deadlines: list[datetime] = []
+        for match in pattern.finditer(article_text):
+            year = int(match.group("year")) if match.group("year") else observed_at.astimezone(local_tz).year
+            try:
+                deadline = datetime(
+                    year, int(match.group("month")), int(match.group("day")),
+                    23, 59, tzinfo=local_tz,
+                )
+                if not match.group("year") and deadline <= observed_at.astimezone(local_tz):
+                    deadline = deadline.replace(year=year + 1)
+            except ValueError:
+                continue
+            deadlines.append(deadline)
+        unique = list(dict.fromkeys(deadlines))
+        return unique[0] if len(unique) == 1 else None
+
+    @staticmethod
+    def _end_of_free_2359_phrase_count(article_text: str, deadline: datetime | None) -> int:
+        """Count "將於 / 於 <deadline date> 結束限時免費" mentions."""
+        if deadline is None:
+            return 0
+        pattern = re.compile(
+            rf"(?:將於|於)\s*(?:20\d{{2}}\s*年\s*)?{deadline.month}\s*月\s*{deadline.day}\s*日"
+            r"\s*結束限時免費(?:提供)?"
+        )
+        return len(pattern.findall(article_text))
 
     @staticmethod
     def _extract_date_only_end_at(article_text: str, observed_at: datetime) -> datetime | None:

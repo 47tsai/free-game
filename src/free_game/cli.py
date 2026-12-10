@@ -50,18 +50,21 @@ def collect_candidates(feed_payload: bytes | str, *, fetcher=None):
                 # filter admitted (e.g. a Twitch Drops serial-code giveaway),
                 # not an extraction failure. Skip it instead of failing the
                 # run; an article that does carry a storefront signal but
-                # yields nothing is still reported as a failure.
-                error = (
-                    "no_storefront_signal"
-                    if diagnostics["storefront_url_attributes_seen"] == 0
-                    else "no_storefront_products_extracted"
-                )
+                # yields nothing is still reported as a failure -- unless
+                # every link was DLC-related (DLC does not enter the
+                # catalog, per Chi 2026-12-10), in which case skip it too.
+                if diagnostics["storefront_url_attributes_seen"] == 0:
+                    error = "no_storefront_signal"
+                elif diagnostics.get("dlc_only"):
+                    error = "dlc_only"
+                else:
+                    error = "no_storefront_products_extracted"
                 entry = {
                     "article_id": observation.external_id,
                     "error": error,
                     **diagnostics,
                 }
-                if error == "no_storefront_signal":
+                if error in {"no_storefront_signal", "dlc_only"}:
                     skipped.append(entry)
                 else:
                     failures.append(entry)
