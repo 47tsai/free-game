@@ -191,6 +191,25 @@
       "updated_at": "2026-11-21T12:02:36.798014Z"
     },
     {
+      "added_at": "2026-12-10T22:01:26.629811Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/83880/epic-games-store-holiday-giveaway-kicks-off-with-skull-and-bones-deluxe-edition-free-to-claim",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/850719c7-743a-4f96-877e-10c0dcc56add.jpg",
+      "created_at": "2026-12-10T22:01:26.629811Z",
+      "external_product_id": "skull-and-bones--deluxe-edition",
+      "id": "game_6af739eb-00af-57ec-8712-88c3f4dae358",
+      "normalized_title": "skull and bones deluxe edition",
+      "offer_end_at": null,
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/skull-and-bones--deluxe-edition",
+      "title": "Skull and Bones Deluxe Edition",
+      "updated_at": "2026-12-10T22:01:26.629811Z"
+    },
+    {
       "added_at": "2026-12-10T10:01:29.348461Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83818/farmer-pug-dash-steam-free-game-becomes-paid-december-24-2026",
       "claim_notification_pending": false,
@@ -590,5 +609,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:01:44.994925Z"
+  "updated_at": "2026-12-10T22:01:26.836846Z"
 }
