@@ -591,7 +591,7 @@
     {
       "added_at": "2026-12-15T04:01:38.212874Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83998/steam-free-brimstone-brawlers-1-0-paid-release-league-mode-campaign",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-15T04:05:29.196Z",
@@ -605,7 +605,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/780270/",
       "title": "硫磺鬥士",
-      "updated_at": "2026-12-15T04:05:29.196Z"
+      "updated_at": "2026-12-15T07:17:53.342760Z"
     },
     {
       "added_at": "2026-12-07T10:01:27.795191Z",
@@ -647,5 +647,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T07:17:45.327104Z"
+  "updated_at": "2026-12-15T07:17:53.568864Z"
 }
