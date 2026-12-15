@@ -231,10 +231,10 @@
     {
       "added_at": "2026-12-15T04:01:38.212940Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83991/epic-games-store-free-giveaway-bunnyhop-available-to-keep-for-free",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-15T04:05:31.401Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/ca690709-9db0-44a8-a320-e8b3cf900fff.jpg",
       "created_at": "2026-12-15T04:01:38.212940Z",
       "external_product_id": "bunnyhop-a179fb",
@@ -245,7 +245,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/bunnyhop-a179fb",
       "title": "Bunnyhop",
-      "updated_at": "2026-12-15T04:01:38.212940Z"
+      "updated_at": "2026-12-15T04:05:31.401Z"
     },
     {
       "added_at": "2026-11-26T13:30:25.513978Z",
@@ -647,5 +647,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T04:05:29.196Z"
+  "updated_at": "2026-12-15T04:05:31.401Z"
 }
