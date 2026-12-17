@@ -402,10 +402,10 @@
     {
       "added_at": "2026-12-17T20:16:13.604446Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84061/epic-games-store-holiday-giveaway-2nd-my-time-at-sandrock-free-to-claim-for-24-hours",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-17T22:54:37.282Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/8527ca43-d45f-4fca-8c3f-ec8b9e51c6be.jpg",
       "created_at": "2026-12-17T20:16:13.604446Z",
       "external_product_id": "my-time-at-sandrock",
@@ -416,7 +416,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/my-time-at-sandrock",
       "title": "My Time at Sandrock",
-      "updated_at": "2026-12-17T20:16:13.604446Z"
+      "updated_at": "2026-12-17T22:54:37.282Z"
     },
     {
       "added_at": "2026-12-04T04:01:26.293564Z",
@@ -666,5 +666,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T20:16:13.862486Z"
+  "updated_at": "2026-12-17T22:54:37.282Z"
 }
