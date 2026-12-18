@@ -79,7 +79,7 @@
     {
       "added_at": "2026-12-18T19:35:04.323284Z",
       "article_url": null,
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "fgc",
       "claim_status": "claimed",
       "claimed_at": "2026-12-18T15:05:51Z",
@@ -92,7 +92,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.gog.com/en",
       "title": "Circle Empires",
-      "updated_at": "2026-12-18T19:35:04.323284Z"
+      "updated_at": "2026-12-18T19:35:12.373265Z"
     },
     {
       "added_at": "2026-11-18T10:01:33.180730Z",
@@ -684,5 +684,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T19:35:04.776604Z"
+  "updated_at": "2026-12-18T19:35:12.619083Z"
 }
