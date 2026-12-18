@@ -302,9 +302,13 @@
 }
 
 [data-chi-theme="dark"][data-chi-brand="auth"] {
+  --chi-button-primary-background: #749EEA;
+  --chi-button-primary-background-active: #5D8EE7;
+  --chi-button-primary-background-hover: #97B6EF;
   --chi-color-accent: #749EEA;
   --chi-color-accent-active: #5D8EE7;
   --chi-color-accent-hover: #97B6EF;
+  --chi-color-accent-tech: #749EEA;
   --chi-color-focus-ring: #749EEA;
   --chi-sidebar-text-active: #749EEA;
 }
@@ -312,6 +316,13 @@
 [data-chi-brand="chi"]:not([data-chi-theme="dark"]) {
   --chi-color-accent-tech: #2563EB;
   --chi-color-watermark: #4A88FC21;
+}
+
+[data-chi-theme="dark"][data-chi-brand="chi"] {
+  --chi-button-primary-background: #6B9BFF;
+  --chi-button-primary-background-active: #4A88FC;
+  --chi-button-primary-background-hover: #84ADFF;
+  --chi-color-accent-tech: #6B9BFF;
 }
 
 [data-chi-brand="fg"]:not([data-chi-theme="dark"]) {
@@ -328,9 +339,13 @@
 }
 
 [data-chi-theme="dark"][data-chi-brand="fg"] {
+  --chi-button-primary-background: #FFB84D;
+  --chi-button-primary-background-active: #FF9900;
+  --chi-button-primary-background-hover: #FFCC80;
   --chi-color-accent: #FFB84D;
   --chi-color-accent-active: #FF9900;
   --chi-color-accent-hover: #FFCC80;
+  --chi-color-accent-tech: #FFB84D;
   --chi-color-focus-ring: #FFB84D;
   --chi-sidebar-text-active: #FFB84D;
 }
@@ -349,9 +364,13 @@
 }
 
 [data-chi-theme="dark"][data-chi-brand="h"] {
+  --chi-button-primary-background: #FF6EF7;
+  --chi-button-primary-background-active: #FF61F6;
+  --chi-button-primary-background-hover: #FF97F9;
   --chi-color-accent: #FF6EF7;
   --chi-color-accent-active: #FF61F6;
   --chi-color-accent-hover: #FF97F9;
+  --chi-color-accent-tech: #FF6EF7;
   --chi-color-focus-ring: #FF6EF7;
   --chi-sidebar-text-active: #FF6EF7;
 }
@@ -370,9 +389,13 @@
 }
 
 [data-chi-theme="dark"][data-chi-brand="merch"] {
+  --chi-button-primary-background: #A8A2E4;
+  --chi-button-primary-background-active: #928ADD;
+  --chi-button-primary-background-hover: #C6C2ED;
   --chi-color-accent: #A8A2E4;
   --chi-color-accent-active: #928ADD;
   --chi-color-accent-hover: #C6C2ED;
+  --chi-color-accent-tech: #A8A2E4;
   --chi-color-focus-ring: #A8A2E4;
   --chi-sidebar-text-active: #A8A2E4;
 }
@@ -391,9 +414,13 @@
 }
 
 [data-chi-theme="dark"][data-chi-brand="nav"] {
+  --chi-button-primary-background: #35BDD8;
+  --chi-button-primary-background-active: #2AA9C2;
+  --chi-button-primary-background-hover: #7DD3E8;
   --chi-color-accent: #35BDD8;
   --chi-color-accent-active: #2AA9C2;
   --chi-color-accent-hover: #7DD3E8;
+  --chi-color-accent-tech: #35BDD8;
   --chi-color-focus-ring: #35BDD8;
   --chi-sidebar-text-active: #35BDD8;
 }
@@ -412,9 +439,13 @@
 }
 
 [data-chi-theme="dark"][data-chi-brand="status"] {
+  --chi-button-primary-background: #A8E063;
+  --chi-button-primary-background-active: #8CDC47;
+  --chi-button-primary-background-hover: #BBE785;
   --chi-color-accent: #A8E063;
   --chi-color-accent-active: #8CDC47;
   --chi-color-accent-hover: #BBE785;
+  --chi-color-accent-tech: #A8E063;
   --chi-color-focus-ring: #A8E063;
   --chi-sidebar-text-active: #A8E063;
 }
