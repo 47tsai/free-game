@@ -211,7 +211,15 @@ class FourGamersArticleAnalyzer:
         exactly the largest, oddest articles. This keeps a single parse.
         """
         if not observation.source_url:
-            return (), {"html_bytes": 0, "external_links_found": 0, "storefront_links_found": 0, "dlc_only": False}
+            return (), {
+                "html_bytes": 0,
+                "external_links_found": 0,
+                "storefront_links_found": 0,
+                "dlc_only": False,
+                "dlc_only_reason": "",
+                "dlc_links_skipped": 0,
+                "untitled_links_skipped": 0,
+            }
         text, parser = self._parse(observation, html)
         # One storefront URL can appear several times with different anchor
         # text (the Dead Age 2 article links the same GOG URL once as the
@@ -223,7 +231,12 @@ class FourGamersArticleAnalyzer:
         headline_titles = self._headline_titles(observation.raw_title or "")
         if not links:
             diagnostics = self._diagnostics_from(parser, text)
-            diagnostics["dlc_only"] = False
+            diagnostics.update({
+                "dlc_only": False,
+                "dlc_only_reason": "",
+                "dlc_links_skipped": 0,
+                "untitled_links_skipped": 0,
+            })
             return (), diagnostics
         # Multi-widget articles (e.g. 4Gamers 83818): Steam widget iframes
         # have no anchor text, so their titles are empty. When the number of
@@ -323,17 +336,50 @@ class FourGamersArticleAnalyzer:
             if not shared_scope and not per_game_end:
                 results = [replace(item, offer_end_at=None) for item in results]
         diagnostics = self._diagnostics_from(parser, text)
-        diagnostics["dlc_only"] = (
+        all_links_skipped = dlc_skipped + untitled_skipped == len(links)
+        titled_dlc_only = not results and dlc_skipped > 0 and all_links_skipped
+        # 4Gamers 84069 is the untitled-widget variant: the headline and
+        # body both say the free offer is DLC/add-on content, while every
+        # Steam widget (including the discounted base game shown for
+        # context) has no anchor text. The old rule required at least one
+        # titled DLC link to be filtered, so this article was reported as
+        # an extraction failure and failed the whole ingest run. Article-
+        # level evidence can classify it as DLC-only, but only when no
+        # candidate was extracted, every link was skipped, and the article
+        # does not also say the base game itself is free.
+        untitled_dlc_only = (
             not results
-            and dlc_skipped > 0
-            and dlc_skipped + untitled_skipped == len(links)
+            and all_links_skipped
+            and untitled_skipped > 0
+            and self._is_dlc_only_article(
+                observation.raw_title or "",
+                " ".join(parser.body_text),
+            )
         )
+        diagnostics.update({
+            "dlc_only": titled_dlc_only or untitled_dlc_only,
+            "dlc_only_reason": (
+                "titled_dlc_links" if titled_dlc_only
+                else "untitled_dlc_article" if untitled_dlc_only
+                else ""
+            ),
+            "dlc_links_skipped": dlc_skipped,
+            "untitled_links_skipped": untitled_skipped,
+        })
         return tuple(results), diagnostics
 
     def diagnostics(self, observation: SourceObservation, html: bytes | str) -> dict[str, int | bool | str]:
         """Return bounded, non-content diagnostics for failed article extraction."""
         if not observation.source_url:
-            return {"html_bytes": 0, "external_links_found": 0, "storefront_links_found": 0}
+            return {
+                "html_bytes": 0,
+                "external_links_found": 0,
+                "storefront_links_found": 0,
+                "dlc_only": False,
+                "dlc_only_reason": "",
+                "dlc_links_skipped": 0,
+                "untitled_links_skipped": 0,
+            }
         text, parser = self._parse(observation, html)
         return self._diagnostics_from(parser, text)
 
@@ -385,6 +431,10 @@ class FourGamersArticleAnalyzer:
             "skipped_anchor_contexts": ",".join(
                 f"{tag}:{count}" for tag, count in sorted(parser.skipped_anchor_contexts.items())
             ),
+            "dlc_only": False,
+            "dlc_only_reason": "",
+            "dlc_links_skipped": 0,
+            "untitled_links_skipped": 0,
         }
 
     @staticmethod
@@ -397,6 +447,58 @@ class FourGamersArticleAnalyzer:
             re.search(rf"{quoted_title}[\s\S]{{0,48}}{dlc_terms}", article_text, re.IGNORECASE)
             or re.search(rf"{dlc_terms}[\s\S]{{0,32}}{quoted_title}", article_text, re.IGNORECASE)
         )
+
+    @staticmethod
+    def _is_dlc_only_article(headline: str, article_text: str) -> bool:
+        """Return True only for explicit DLC/add-on-only free offers.
+
+        This is intentionally stricter than "the article mentions DLC":
+        both the headline and body must tie DLC/add-on content to a free
+        claim, and neither may say the base game itself is free. It is
+        used only after extraction produced no candidates and every
+        storefront link was skipped, primarily for untitled Steam widgets.
+        """
+        dlc_terms = r"(?:DLC|追加內容|擴充包|資料片|下載內容|列車包|內容包)"
+        free_terms = r"(?:免費領取|免費取得|限時免費|免費期限|結束限時免費|免費提供|限免|免費)"
+        headline_dlc_free = bool(
+            re.search(rf"{dlc_terms}[\s\S]{{0,80}}{free_terms}", headline, re.IGNORECASE)
+            or re.search(rf"{free_terms}[\s\S]{{0,80}}{dlc_terms}", headline, re.IGNORECASE)
+        )
+        body_dlc_free = bool(
+            re.search(rf"{dlc_terms}[\s\S]{{0,100}}{free_terms}", article_text, re.IGNORECASE)
+            or re.search(rf"{free_terms}[\s\S]{{0,100}}{dlc_terms}", article_text, re.IGNORECASE)
+            or re.search(
+                r"(?:兩款|多款|本次|這次|同步推出)[\s\S]{0,24}(?:追加內容|DLC)",
+                article_text,
+                re.IGNORECASE,
+            )
+        )
+        if not (headline_dlc_free and body_dlc_free):
+            return False
+
+        combined = f"{headline} {article_text}"
+        base_game_free = bool(
+            re.search(
+                r"(?:遊戲本體|主遊戲|本體)(?:與|和|及|、|\+)\s*"
+                r"(?:DLC|追加內容|擴充包|資料片|下載內容)[\s\S]{0,24}"
+                r"(?:免費領取|免費取得|限時免費|免費提供|免費遊玩|免費)",
+                combined,
+                re.IGNORECASE,
+            )
+            or re.search(
+                r"(?:遊戲本體|主遊戲|本體)(?:也|皆|都|同步|同時|將|可|開放|限時)?\s*"
+                r"(?:免費領取|免費取得|限時免費|免費提供|免費遊玩|免費)",
+                combined,
+                re.IGNORECASE,
+            )
+            or re.search(
+                r"(?:免費領取|免費取得|限時免費領取)\s*(?:《[^》]{1,80}》)?\s*"
+                r"(?:遊戲本體|主遊戲|本體)(?!\s*(?:\d|折|優惠|特價|售價))",
+                combined,
+                re.IGNORECASE,
+            )
+        )
+        return not base_game_free
 
     @staticmethod
     def _extract_offer_end_at(article_text: str, observed_at: datetime) -> datetime | None:
@@ -412,7 +514,7 @@ class FourGamersArticleAnalyzer:
         for match in pattern.finditer(article_text):
             clock = re.search(
                 r"(?P<period>凌晨|早上|上午|中午|下午|傍晚|晚上|晚間)?\s*"
-                r"(?P<hour>2[0-3]|1[0-2]|0?[1-9])"
+                r"(?P<hour>2[0-3]|1\d|0?\d)"
                 r"(?:[:：](?P<minute>[0-5]\d)|\s*點(?:\s*(?P<point_minute>[0-5]\d)\s*分)?)",
                 match.group("tail"),
             )

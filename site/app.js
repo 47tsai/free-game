@@ -57,6 +57,81 @@ function isClaimed(game) {
   return game.claim_status === "claimed";
 }
 
+function parseDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+// 截止狀態一律配文字，不只靠顏色：已過期用 danger、24 小時內用 warning、
+// 一週內用 info、較久用 success；沒有可靠截止時間就明說未提供，不猜日期。
+function offerStatus(game, now = Date.now()) {
+  const deadline = parseDate(game.offer_end_at);
+  if (!deadline) {
+    return { kind: "unknown", label: "截止時間未提供", deadline: null };
+  }
+  const remainingMs = deadline.getTime() - now;
+  if (remainingMs <= 0) {
+    return { kind: "expired", label: "已過期", deadline };
+  }
+  const remainingMinutes = Math.ceil(remainingMs / 60000);
+  if (remainingMinutes < 60) {
+    return {
+      kind: "warning",
+      label: `剩餘 ${remainingMinutes} 分鐘`,
+      deadline,
+    };
+  }
+  const remainingHours = Math.floor(remainingMinutes / 60);
+  if (remainingHours < 24) {
+    const minutes = remainingMinutes % 60;
+    return {
+      kind: "warning",
+      label: minutes
+        ? `剩餘 ${remainingHours} 小時 ${minutes} 分鐘`
+        : `剩餘 ${remainingHours} 小時`,
+      deadline,
+    };
+  }
+  const remainingDays = Math.floor(remainingHours / 24);
+  const hours = remainingHours % 24;
+  return {
+    kind: remainingDays <= 7 ? "info" : "success",
+    label: hours
+      ? `剩餘 ${remainingDays} 天 ${hours} 小時`
+      : `剩餘 ${remainingDays} 天`,
+    deadline,
+  };
+}
+
+function renderOfferStatus(game) {
+  const status = offerStatus(game);
+  const node = element(
+    "p",
+    `game-card__offer game-card__offer--${status.kind}`
+  );
+  node.append(element("span", "game-card__offer-dot"));
+  node.append(document.createTextNode(status.label));
+  if (status.deadline) {
+    node.dataset.offerEndAt = status.deadline.toISOString();
+    node.title = `免費截止 ${status.deadline.toLocaleString("zh-TW", {
+      timeZone: "Asia/Taipei",
+      dateStyle: "medium",
+      timeStyle: "short",
+    })}（台灣時間）`;
+  }
+  return node;
+}
+
+function refreshOfferStatuses() {
+  document.querySelectorAll("[data-offer-end-at]").forEach((node) => {
+    const status = offerStatus({ offer_end_at: node.dataset.offerEndAt });
+    node.className = `game-card__offer game-card__offer--${status.kind}`;
+    const text = node.lastChild;
+    if (text) text.textContent = status.label;
+  });
+}
+
 // 登入按鈕有長短兩種文字（手機版只顯示短的），改文字時兩邊一起改。
 function setLoginLabel(fullLabel, shortLabel) {
   const loginButton = $("login");
@@ -324,9 +399,11 @@ function buildCard(game) {
 
   content.append(element("h3", "game-card__title", game.title));
 
-  const addedDate = game.added_at ? new Date(game.added_at).toLocaleDateString("zh-TW") : "";
-  const offerEnd = game.offer_end_at
-    ? new Date(game.offer_end_at).toLocaleString("zh-TW", {
+  const added = parseDate(game.added_at);
+  const addedDate = added ? added.toLocaleDateString("zh-TW") : "";
+  const deadline = parseDate(game.offer_end_at);
+  const offerEnd = deadline
+    ? deadline.toLocaleString("zh-TW", {
         timeZone: "Asia/Taipei",
         dateStyle: "medium",
         timeStyle: "short",
@@ -340,6 +417,7 @@ function buildCard(game) {
       ? `新增 ${addedDate}`
       : "";
   if (dateText) content.append(element("p", "game-card__date", dateText));
+  content.append(renderOfferStatus(game));
 
   const actions = element("div", "game-card__actions");
   const storeLink = safeLink(game.store_url);
@@ -609,6 +687,7 @@ async function markClaimed(game, button) {
 
 async function init() {
   setupControls();
+  window.setInterval(refreshOfferStatuses, 60000);
   if (restoreToken()) {
     setLoginLabel("已登入 Chi Auth", "已登入");
   }
