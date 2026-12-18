@@ -21,6 +21,8 @@ Each game is stored in `data/catalog/games.json`. The record includes its title,
 
 4Gamers is trusted as the curated source for free-game information. No storefront promotion API verification is performed.
 
+DLC/add-on-only articles are skipped rather than stored or treated as extraction failures, including articles whose Steam widgets have no anchor text. Ingest and FGC logs include an `error_summary` grouped by category (article fetch/extraction, non-offer/DLC skips, and Discord delivery failures) so a `partial_failure` can be diagnosed without reading every article entry. The website shows remaining time, expired state, or “截止時間未提供” when no reliable deadline was extracted.
+
 ## Website design system
 
 The static site uses CHI Design System **v1.0.0**, pinned to commit

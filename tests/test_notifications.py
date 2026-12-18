@@ -1,7 +1,7 @@
 from copy import deepcopy
 from datetime import datetime, timezone, timedelta
 
-from free_game.notifications import DiscordDeliveryError, DiscordNotificationService, DiscordWebhookSender
+from free_game.notifications import DiscordDeliveryError, DiscordNotificationService, DiscordWebhookSender, notification_failure_category
 from free_game.writer import GitHubJsonWriter, StoredCollection
 
 
@@ -140,6 +140,7 @@ def test_unexpected_delivery_error_keeps_original_message():
     service = DiscordNotificationService(GitHubJsonWriter(store), sender)
     summary = service.process_games(now=datetime(2026, 11, 4, 1, tzinfo=timezone.utc))
     assert summary.failed == 2
+    assert summary.failures_by_category == {"discord_unknown": 2}
     records = store.documents[GitHubJsonWriter.NOTIFICATIONS_PATH]["records"]
     assert all(item["last_error"] == "kaboom" for item in records)
 
@@ -181,3 +182,11 @@ def test_hidden_game_does_not_send_pending_claim_update_or_reminder():
     assert summary.sent == 0
     assert sender.calls == []
     assert game["claim_notification_pending"] is True
+
+
+def test_notification_failure_categories():
+    assert notification_failure_category(DiscordDeliveryError("discord_http_429")) == "discord_rate_limited"
+    assert notification_failure_category(DiscordDeliveryError("discord_http_503")) == "discord_http_5xx"
+    assert notification_failure_category(DiscordDeliveryError("discord_http_404")) == "discord_http_4xx"
+    assert notification_failure_category(DiscordDeliveryError("discord_network_error")) == "discord_network"
+    assert notification_failure_category(ValueError("kaboom")) == "discord_unknown"

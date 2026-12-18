@@ -101,6 +101,10 @@ def test_article_without_store_link_is_not_a_game_candidate():
         "max_skip_depth": 0,
         "active_skip_tags": "",
         "skipped_anchor_contexts": "",
+        "dlc_only": False,
+        "dlc_only_reason": "",
+        "dlc_links_skipped": 0,
+        "untitled_links_skipped": 0,
     }
 
 
@@ -499,7 +503,7 @@ def test_analyze_with_diagnostics_matches_standalone_diagnostics():
     candidates, diagnostics = analyzer.analyze_with_diagnostics(observation(), html)
     assert candidates == ()
     assert diagnostics["dlc_only"] is False
-    assert {k: v for k, v in diagnostics.items() if k != "dlc_only"} == analyzer.diagnostics(observation(), html)
+    assert diagnostics == analyzer.diagnostics(observation(), html)
 
 
 def test_analyze_with_diagnostics_returns_candidates_and_diagnostics():
@@ -517,3 +521,72 @@ def test_analyze_with_diagnostics_returns_candidates_and_diagnostics():
     assert diagnostics["external_links_found"] == 1
     assert diagnostics["storefront_links_found"] == 1
     assert diagnostics["dlc_only"] is False
+
+
+def test_untitled_widget_dlc_only_article_84069_is_flagged():
+    # Regression: 4Gamers 84069 offers two free DLC/add-on packs, but all
+    # three Steam widgets are untitled and one is the discounted base game
+    # shown for context. The old titled-link-only DLC rule therefore
+    # reported no_storefront_products_extracted and failed ingest.
+    html = """
+    <html><body>
+      <p>由英國鐵道模擬名廠 Dovetail Games 推出兩款節慶限時免費活動，原需付費的《Train Simulator Classic》DLC《The Holiday Express》與《Train Sim World 7》的《Metrolink Holiday Train Pack》皆能免費領取。</p>
+      <p>兩款追加內容分別隸屬於 Dovetail Games 旗下兩大鐵道模擬系列。目前遊戲本體《Train Simulator Classic》有限時優惠 -80%，售價新台幣 97 元。</p>
+      <iframe src="https://store.steampowered.com/widget/24010/"></iframe>
+      <p>本次限免的 DLC《The Holiday Express》無須擁有《Train Simulator Classic》即可遊玩。</p>
+      <iframe src="https://store.steampowered.com/widget/222621/"></iframe>
+      <p>同步推出限時免費的《Train Sim World 7: Metrolink Holiday Train Pack》是聖誕主題列車包，這個 DLC 需搭配遊戲本體方能遊玩。</p>
+      <iframe src="https://store.steampowered.com/widget/4680240/"></iframe>
+      <p>兩款 DLC 的免費期限均至台灣時間 2027 年 1 月 5 日上午 2:00。</p>
+    </body></html>
+    """
+    candidates, diagnostics = FourGamersArticleAnalyzer().analyze_with_diagnostics(
+        observation(
+            title="Steam限免：鐵道模擬《Train Simulator Classic》付費DLC「The Holiday Express」免費領取 本體2折銅板價",
+            url="https://www.4gamers.com.tw/news/detail/84069/train-simulator-classic-dlc-the-holiday-express-and-train-sim-world-7-metrolink-holiday-train-pack-free-to-keep",
+        ),
+        html,
+    )
+
+    assert candidates == ()
+    assert diagnostics["dlc_only"] is True
+    assert diagnostics["dlc_only_reason"] == "untitled_dlc_article"
+    assert diagnostics["untitled_links_skipped"] == 3
+
+
+def test_untitled_widgets_are_not_dlc_only_when_base_game_is_also_free():
+    # Guard: article-level DLC classification must not silently skip a
+    # mixed base-game + DLC offer just because the widgets are untitled.
+    html = """
+    <html><body>
+      <p>遊戲本體與 DLC 皆能免費領取，兩款追加內容同步限時免費。</p>
+      <iframe src="https://store.steampowered.com/widget/24010/"></iframe>
+      <iframe src="https://store.steampowered.com/widget/222621/"></iframe>
+    </body></html>
+    """
+    candidates, diagnostics = FourGamersArticleAnalyzer().analyze_with_diagnostics(
+        observation(title="Steam限免：《Train Simulator Classic》本體與DLC免費領取"),
+        html,
+    )
+
+    assert candidates == ()
+    assert diagnostics["dlc_only"] is False
+    assert diagnostics["dlc_only_reason"] == ""
+
+
+def test_extracts_midnight_deadline_written_as_0000():
+    # Regression: 4Gamers 84061 writes the deadline as 凌晨 00:00. The
+    # clock regex used to reject hour 00, so offer_end_at was lost.
+    html = """
+    <html><body>
+      <p>《沙石鎮時光》限時免費即日起開放至台灣時間 12 月 19 日凌晨 00:00 截止，活動僅有 24 小時。</p>
+      <a href="https://store.epicgames.com/p/my-time-at-sandrock">My Time at Sandrock | Epic Games Store</a>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(
+        observation(title="EGS一日限免《沙石鎮時光》24小時限時免費"),
+        html,
+    )
+
+    assert len(result) == 1
+    assert result[0].offer_end_at.isoformat() == "2026-12-19T00:00:00+08:00"

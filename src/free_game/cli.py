@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import os
 import sys
@@ -11,7 +12,7 @@ from free_game.adapters.fourgamers import FourGamersAdapter
 from free_game.article_analysis import FourGamersArticleAnalyzer
 from free_game.fgc import fetch_fgc_claims
 from free_game.notifications import DiscordNotificationService, DiscordWebhookSender
-from free_game.runner import HTTPFetcher
+from free_game.runner import HTTPFetcher, SourceFetchError
 from free_game.writer import GitHubContentsStore, GitHubJsonWriter
 
 FOUR_GAMERS_RSS = "https://www.4gamers.com.tw/rss/latest-news"
@@ -23,6 +24,53 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("ingest", help="read 4Gamers RSS and persist free games")
     subparsers.add_parser("fgc-sync", help="sync claimed games from FGC ntfy")
     return parser
+
+
+def _fetch_failure_category(error: Exception) -> str:
+    """Classify article/RSS fetch failures for the run summary."""
+    if not isinstance(error, SourceFetchError):
+        return "article_analysis"
+    message = str(error)
+    if message.startswith("http_status_"):
+        return "article_fetch_http_status"
+    if message == "network_error":
+        return "article_fetch_network"
+    if message == "response_too_large":
+        return "article_fetch_response_too_large"
+    if message in {
+        "source_url_must_be_absolute_https",
+        "redirected_to_non_https_url",
+    }:
+        return "article_fetch_invalid_url"
+    return "article_fetch"
+
+
+def _summarize_entries(entries: list[dict]) -> dict:
+    return {
+        "total": len(entries),
+        "by_category": dict(sorted(Counter(
+            str(entry.get("category") or "unknown") for entry in entries
+        ).items())),
+        "by_error": dict(sorted(Counter(
+            str(entry.get("error") or "unknown") for entry in entries
+        ).items())),
+    }
+
+
+def error_summary(
+    failed_articles: list[dict],
+    skipped_articles: list[dict],
+    notifications: dict,
+) -> dict:
+    """Build a compact, stable error/skip summary for Actions logs."""
+    return {
+        "failed_articles": _summarize_entries(failed_articles),
+        "skipped_articles": _summarize_entries(skipped_articles),
+        "notifications_failed": int(notifications.get("failed") or 0),
+        "notifications_by_category": dict(sorted(
+            (notifications.get("failures_by_category") or {}).items()
+        )),
+    }
 
 
 def collect_candidates(feed_payload: bytes | str, *, fetcher=None):
@@ -55,13 +103,17 @@ def collect_candidates(feed_payload: bytes | str, *, fetcher=None):
                 # catalog, per Chi 2026-12-10), in which case skip it too.
                 if diagnostics["storefront_url_attributes_seen"] == 0:
                     error = "no_storefront_signal"
+                    category = "non_offer_article"
                 elif diagnostics.get("dlc_only"):
                     error = "dlc_only"
+                    category = "dlc_only_article"
                 else:
                     error = "no_storefront_products_extracted"
+                    category = "article_extraction"
                 entry = {
                     "article_id": observation.external_id,
                     "error": error,
+                    "category": category,
                     **diagnostics,
                 }
                 if error in {"no_storefront_signal", "dlc_only"}:
@@ -72,6 +124,7 @@ def collect_candidates(feed_payload: bytes | str, *, fetcher=None):
             failures.append({
                 "article_id": observation.external_id,
                 "error": "article_fetch_or_analysis_failed",
+                "category": _fetch_failure_category(exc),
                 # Keep the message, not just the class name: "HTTPError"
                 # alone cannot tell a 403 from a timeout in the log.
                 "reason": f"{type(exc).__name__}: {str(exc)[:200] or 'no_error_message'}",
@@ -91,9 +144,34 @@ def _make_writer():
 def _send_notifications(writer):
     webhook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not webhook:
-        return {"status": "webhook_not_configured", "sent": 0, "skipped": 0, "failed": 0}
+        return {
+            "status": "webhook_not_configured",
+            "sent": 0,
+            "skipped": 0,
+            "failed": 0,
+            "failures_by_category": {},
+        }
     result = DiscordNotificationService(writer, DiscordWebhookSender(webhook)).process_games()
-    return {"status": result.status, "sent": result.sent, "skipped": result.skipped, "failed": result.failed}
+    return {
+        "status": result.status,
+        "sent": result.sent,
+        "skipped": result.skipped,
+        "failed": result.failed,
+        "failures_by_category": result.failures_by_category,
+    }
+
+
+def _top_level_error_category(error: Exception) -> str:
+    message = str(error)
+    if message == "github_token_required":
+        return "configuration"
+    if isinstance(error, SourceFetchError):
+        return _fetch_failure_category(error).replace("article_", "source_", 1)
+    if message == "invalid_4gamers_rss":
+        return "rss_parse"
+    if message == "discord_webhook_url_invalid":
+        return "configuration"
+    return "unexpected"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -109,7 +187,14 @@ def main(argv: list[str] | None = None) -> int:
             if new_cursor:
                 writer.write_fgc_cursor(new_cursor)
             notifications = _send_notifications(writer)
-            print(json.dumps({"status": "partial_failure" if notifications["failed"] else "success", "fgc_claims": len(claims), "games_created": stats[0], "games_updated": stats[1], "notifications": notifications}, ensure_ascii=False))
+            print(json.dumps({
+                "status": "partial_failure" if notifications["failed"] else "success",
+                "fgc_claims": len(claims),
+                "games_created": stats[0],
+                "games_updated": stats[1],
+                "notifications": notifications,
+                "error_summary": error_summary([], [], notifications),
+            }, ensure_ascii=False))
             return 1 if notifications["failed"] else 0
 
         response = HTTPFetcher().fetch(FOUR_GAMERS_RSS)
@@ -117,13 +202,34 @@ def main(argv: list[str] | None = None) -> int:
         write_summary = None
         if candidates:
             result = writer.write_candidates(candidates)
-            write_summary = {"games_created": result.games_created, "games_updated": result.games_updated, "candidates_skipped": result.candidates_skipped}
+            write_summary = {
+                "games_created": result.games_created,
+                "games_updated": result.games_updated,
+                "candidates_skipped": result.candidates_skipped,
+            }
         notifications = _send_notifications(writer)
         failed = bool(failed_articles or notifications["failed"])
-        print(json.dumps({"status": "partial_failure" if failed else "success", "rss": FOUR_GAMERS_RSS, "candidates": len(candidates), "failed_articles": failed_articles, "skipped_articles": skipped_articles, "write": write_summary, "notifications": notifications}, ensure_ascii=False))
+        print(json.dumps({
+            "status": "partial_failure" if failed else "success",
+            "rss": FOUR_GAMERS_RSS,
+            "candidates": len(candidates),
+            "failed_articles": failed_articles,
+            "skipped_articles": skipped_articles,
+            "write": write_summary,
+            "notifications": notifications,
+            "error_summary": error_summary(
+                failed_articles,
+                skipped_articles,
+                notifications,
+            ),
+        }, ensure_ascii=False))
         return 1 if failed else 0
     except Exception as exc:
-        print(json.dumps({"status": "error", "error": f"{type(exc).__name__}: {str(exc) or 'no_error_message'}"}, ensure_ascii=False))
+        print(json.dumps({
+            "status": "error",
+            "error": f"{type(exc).__name__}: {str(exc) or 'no_error_message'}",
+            "error_category": _top_level_error_category(exc),
+        }, ensure_ascii=False))
         return 1
 
 

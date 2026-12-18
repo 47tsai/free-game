@@ -288,6 +288,53 @@
   font-size: var(--chi-font-size-caption);
 }
 
+/* 截止狀態：語意色永遠配文字與色點，不只靠顏色傳達。 */
+.game-card__offer {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--chi-space-1);
+  margin: 0;
+  padding: 2px var(--chi-space-2);
+  border-radius: var(--chi-radius-full);
+  font-size: var(--chi-font-size-caption);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.game-card__offer-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.game-card__offer--expired {
+  background: var(--chi-color-danger-bg);
+  color: var(--chi-color-danger-strong);
+}
+
+.game-card__offer--warning {
+  background: var(--chi-color-warning-bg);
+  color: var(--chi-color-warning-strong);
+}
+
+.game-card__offer--info {
+  background: var(--chi-color-info-bg);
+  color: var(--chi-color-info-strong);
+}
+
+.game-card__offer--success {
+  background: var(--chi-color-success-bg);
+  color: var(--chi-color-success-strong);
+}
+
+.game-card__offer--unknown {
+  background: var(--chi-color-surface-sunken);
+  color: var(--chi-color-text-muted);
+}
+
 .game-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -419,6 +466,7 @@
   .fg-list .game-card__topline,
   .fg-list .game-card__title,
   .fg-list .game-card__date,
+  .fg-list .game-card__offer,
   .fg-list .game-card__claim-note {
     grid-column: 1;
   }
@@ -426,7 +474,7 @@
   .fg-list .game-card__actions,
   .fg-list .game-card__claim {
     grid-column: 2;
-    grid-row: 1 / 5;
+    grid-row: 1 / 6;
     align-self: center;
     justify-content: flex-end;
   }

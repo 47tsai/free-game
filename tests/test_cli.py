@@ -4,8 +4,8 @@ import json
 from datetime import datetime, timezone
 
 from free_game.adapters.base import NormalizedCandidate
-from free_game.cli import collect_candidates, main
-from free_game.runner import HTTPFetchResponse
+from free_game.cli import collect_candidates, error_summary, main
+from free_game.runner import HTTPFetchResponse, SourceFetchError
 
 
 RSS = """<rss><channel><item><title>限時免費《Hexologic》</title><link>https://www.4gamers.com.tw/news/detail/123</link><guid>article-123</guid><description>限免</description></item></channel></rss>""".encode("utf-8")
@@ -42,7 +42,11 @@ def test_collect_candidates_skips_article_without_any_storefront_signal():
     assert skipped == [{
         "article_id": "article-123",
         "error": "no_storefront_signal",
+        "category": "non_offer_article",
         "dlc_only": False,
+        "dlc_only_reason": "",
+        "dlc_links_skipped": 0,
+        "untitled_links_skipped": 0,
         "html_bytes": len(b"<html><body>No storefront link</body></html>"),
         "external_links_found": 0,
         "storefront_links_found": 0,
@@ -73,7 +77,11 @@ def test_collect_candidates_reports_article_when_store_signal_exists_but_extract
     assert failures == [{
         "article_id": "article-123",
         "error": "no_storefront_products_extracted",
+        "category": "article_extraction",
         "dlc_only": False,
+        "dlc_only_reason": "",
+        "dlc_links_skipped": 0,
+        "untitled_links_skipped": 1,
         "html_bytes": len(b'<html><body><a href="https://store.steampowered.com/app/785890/Hexologic/">\xe7\xab\x8b\xe5\x8d\xb3\xe9\xa0\x98\xe5\x8f\x96</a></body></html>'),
         "external_links_found": 1,
         "storefront_links_found": 1,
@@ -129,6 +137,7 @@ def test_collect_candidates_failure_reason_keeps_error_message():
     assert failures == [{
         "article_id": "article-123",
         "error": "article_fetch_or_analysis_failed",
+        "category": "article_analysis",
         "reason": "RuntimeError: boom 403 forbidden",
     }]
 
@@ -231,3 +240,49 @@ def test_collect_candidates_parses_each_article_only_once(monkeypatch):
     assert failures == []
     assert len(skipped) == 1
     assert len(calls) == 1
+
+
+def test_collect_candidates_classifies_article_fetch_failures():
+    class FailingFetcher:
+        def fetch(self, url):
+            raise SourceFetchError("http_status_403")
+
+    candidates, failures, skipped = collect_candidates(RSS, fetcher=FailingFetcher())
+
+    assert candidates == []
+    assert skipped == []
+    assert failures[0]["category"] == "article_fetch_http_status"
+    assert failures[0]["reason"] == "SourceFetchError: http_status_403"
+
+
+def test_error_summary_counts_failures_skips_and_notifications_by_category():
+    summary = error_summary(
+        [
+            {"error": "no_storefront_products_extracted", "category": "article_extraction"},
+            {"error": "article_fetch_or_analysis_failed", "category": "article_fetch_network"},
+            {"error": "article_fetch_or_analysis_failed", "category": "article_fetch_network"},
+        ],
+        [
+            {"error": "dlc_only", "category": "dlc_only_article"},
+            {"error": "no_storefront_signal", "category": "non_offer_article"},
+        ],
+        {"failed": 2, "failures_by_category": {"discord_http_5xx": 1, "discord_network": 1}},
+    )
+
+    assert summary == {
+        "failed_articles": {
+            "total": 3,
+            "by_category": {"article_extraction": 1, "article_fetch_network": 2},
+            "by_error": {
+                "article_fetch_or_analysis_failed": 2,
+                "no_storefront_products_extracted": 1,
+            },
+        },
+        "skipped_articles": {
+            "total": 2,
+            "by_category": {"dlc_only_article": 1, "non_offer_article": 1},
+            "by_error": {"dlc_only": 1, "no_storefront_signal": 1},
+        },
+        "notifications_failed": 2,
+        "notifications_by_category": {"discord_http_5xx": 1, "discord_network": 1},
+    }

@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
@@ -22,6 +23,23 @@ class NotificationSummary:
     skipped: int
     failed: int
     status: str
+    failures_by_category: dict[str, int] = field(default_factory=dict)
+
+
+def notification_failure_category(error: Exception) -> str:
+    """Classify a Discord delivery failure without exposing its payload."""
+    message = str(error)
+    if message == "discord_network_error":
+        return "discord_network"
+    match = re.fullmatch(r"discord_http_(\d{3})", message)
+    if match:
+        status = int(match.group(1))
+        if status == 429:
+            return "discord_rate_limited"
+        if status >= 500:
+            return "discord_http_5xx"
+        return "discord_http_4xx"
+    return "discord_unknown"
 
 
 class DiscordWebhookSender:
@@ -96,6 +114,7 @@ class DiscordNotificationService:
         notification_by_key = {item.get("idempotency_key"): item for item in notifications if isinstance(item, dict)}
         known = set(notification_by_key)
         sent = skipped = failed = 0
+        failures_by_category: dict[str, int] = {}
 
         def deliver(game: dict, kind: str, key: str, notification_type: str) -> bool:
             nonlocal sent, skipped, failed
@@ -115,6 +134,8 @@ class DiscordNotificationService:
                 # failures undebuggable from the log.
                 message = str(exc)[:200]
                 record["last_error"] = message if message else type(exc).__name__
+                category = notification_failure_category(exc)
+                failures_by_category[category] = failures_by_category.get(category, 0) + 1
                 self.writer.write_notification(record)
                 notification_by_key[key] = record
                 failed += 1
@@ -170,7 +191,13 @@ class DiscordNotificationService:
                     key = f"reminder:{game_id}:{reminder_number}:discord"
                     if deliver(game, "reminder", key, "deadline_reminder"):
                         self.writer.update_game(game_id, {"reminder_last_sent_at": current.isoformat().replace("+00:00", "Z")})
-        return NotificationSummary(sent, skipped, failed, "success" if not failed else "partial_failure")
+        return NotificationSummary(
+            sent,
+            skipped,
+            failed,
+            "success" if not failed else "partial_failure",
+            failures_by_category,
+        )
 
 
 def _parse_time(value: object) -> datetime | None:
