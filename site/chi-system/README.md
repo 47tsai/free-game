@@ -1,8 +1,8 @@
 # CHI Design System assets
 
-- Version: **v1.1.0**
+- Version: **v2.0.0**
 - Source repository: https://github.com/47tsai/chi-system
-- Pinned source commit: `edd266cf49ed7d8eeecad4b4f2eeb3f27c0df60d`
+- Pinned source commit: `ea0627330fa4d0ed3f8c9509c90928b1bea7d328`
 
 Vendored generated assets:
 - `tokens.css`
