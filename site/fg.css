@@ -48,6 +48,11 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  overflow-x: clip;
+  background-image:
+    linear-gradient(var(--chi-color-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--chi-color-grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 /* .chi-main uses auto horizontal margins; as a flex item this needs an explicit
@@ -66,15 +71,12 @@
 }
 
 .fg-page-header {
-  padding-block: var(--chi-space-3) var(--chi-space-2);
+  padding-block: var(--chi-space-6) var(--chi-space-4);
 }
 
+/* 標題字階由 chi-display 提供（展示型巨大字＋點綴字），本站不另寫。 */
 .chi-main .fg-page-title {
-  margin: 0;
-  color: var(--chi-color-text-primary);
-  font-size: var(--chi-font-size-page-title);
-  line-height: var(--chi-line-height-page-title);
-  font-weight: var(--chi-font-weight-page-title);
+  margin: var(--chi-space-2) 0;
 }
 
 /* ---------- 控制區 ---------- */
@@ -158,9 +160,9 @@
 .fg-chip {
   min-height: var(--chi-size-control-compact);
   padding: var(--chi-space-1) var(--chi-space-3);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
   border-radius: var(--chi-radius-full);
-  background: var(--chi-color-surface);
+  background: var(--chi-color-panel);
   color: var(--chi-color-text-muted);
   font: inherit;
   font-size: var(--chi-font-size-body-small);
@@ -178,13 +180,15 @@
   color: var(--chi-color-text-primary);
 }
 
-/* 啟用態：accent 邊框＋文字，背景用 accent 10% 淡色（無 accent-bg token，見註） */
+/* 啟用態：選中底線母題——無描邊框、無 inset 粗邊，淡底＋2px 底線＋accent 粗體。 */
 .fg-chip.is-active,
 .fg-view-toggle .chi-btn.is-active,
 .fg-pagination .chi-btn.is-active {
-  border-color: var(--chi-color-accent);
-  background: color-mix(in srgb, var(--chi-color-accent) 10%, var(--chi-color-surface));
+  border-color: transparent;
+  background: var(--chi-color-panel-muted);
+  box-shadow: inset 0 -2px 0 var(--chi-color-accent);
   color: var(--chi-color-accent);
+  font-weight: var(--chi-font-weight-label);
 }
 
 .fg-chip.is-active {
@@ -217,14 +221,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-lg);
-  background: var(--chi-color-surface);
+  border: 1px solid var(--chi-color-line);
+  border-radius: var(--chi-advanced-grid-card-radius);
+  background: var(--chi-color-panel);
   transition: border-color var(--chi-duration);
 }
 
 .game-card:hover {
-  border-color: var(--chi-color-border-strong);
+  border-color: var(--chi-color-brand);
 }
 
 .game-card.focused {
@@ -239,7 +243,7 @@
   height: 191px;
   flex: 0 0 191px;
   overflow: hidden;
-  background: var(--chi-color-surface-sunken);
+  background: linear-gradient(135deg, var(--chi-color-brand), var(--chi-color-gradient-mid));
 }
 
 .game-card__cover {
@@ -266,7 +270,7 @@
 }
 
 .game-card__platform {
-  color: var(--chi-color-text-muted);
+  color: var(--chi-color-accent-tech);
   font-size: var(--chi-font-size-caption);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -429,7 +433,7 @@
   }
 
   .fg-page-header {
-    padding-block: var(--chi-space-7) var(--chi-space-6);
+    padding-block: var(--chi-space-8) var(--chi-space-6);
   }
 
   .fg-controls {
@@ -510,4 +514,12 @@
 /* .chi-state 在 grid 容器內要橫跨全部欄位。 */
 #games .chi-state {
   grid-column: 1 / -1;
+}
+
+/* 手機輸入框 16px，避免 iOS 聚焦自動縮放。 */
+@media (max-width: 767px) {
+  .fg-controls .chi-input,
+  .fg-controls .chi-select {
+    font-size: 16px;
+  }
 }

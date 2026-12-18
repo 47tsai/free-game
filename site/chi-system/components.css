@@ -1,4 +1,4 @@
-/* chi-system components.css — 生成物，DO NOT EDIT。由 scripts/build-site.mjs 串接 components/<元件>/*.css 產生。順序：header、footer、sidebar、button、icon、base。 */
+/* chi-system components.css — 生成物，DO NOT EDIT。由 scripts/build-site.mjs 串接 components/<元件>/*.css 產生。順序：header、footer、sidebar、button、icon、advanced、base。 */
 
 /* --- header/header.css --- */
 /* chi-system Header — 只引 Token，不寫原始值。 */
@@ -8,9 +8,8 @@
   justify-content: space-between;
   height: var(--chi-layout-header-height);
   padding: 0 var(--chi-space-4);
-  background: var(--chi-color-surface);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  box-shadow: inset 0 var(--chi-base-border-accent-offset) 0 var(--chi-color-brand);
+  background: var(--chi-color-panel);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
 }
 .chi-header__brand {
   display: flex;
@@ -19,7 +18,8 @@
   color: var(--chi-color-text-primary);
   text-decoration: none;
   font-size: var(--chi-font-size-label);
-  font-weight: var(--chi-font-weight-label);
+  font-weight: var(--chi-font-weight-display);
+  letter-spacing: var(--chi-font-tracking-section);
   line-height: var(--chi-font-line-height-label);
 }
 .chi-header__logo {
@@ -48,10 +48,10 @@
   min-width: var(--chi-size-touch-min);
   min-height: var(--chi-size-touch-min);
   padding: 0 var(--chi-space-2);
-  background: var(--chi-color-surface);
+  background: transparent;
   color: var(--chi-color-text-primary);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-md);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-tile);
   cursor: pointer;
 }
 .chi-header__theme:focus-visible {
@@ -65,11 +65,11 @@
 }
 .chi-subnav {
   display: flex;
-  gap: var(--chi-space-4);
+  gap: var(--chi-space-5);
   align-items: center;
   padding: var(--chi-space-2) var(--chi-space-4);
-  background: var(--chi-color-surface);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  background: transparent;
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
   overflow-x: auto;
 }
 .chi-subnav:empty {
@@ -79,10 +79,30 @@
   color: var(--chi-color-text-secondary);
   text-decoration: none;
   white-space: nowrap;
+  font-weight: var(--chi-font-weight-label);
+  padding-bottom: var(--chi-space-1);
+  border-bottom: var(--chi-base-tabs-indicator-width) solid transparent;
 }
 .chi-subnav a[aria-current="page"] {
-  color: var(--chi-color-accent);
-  font-weight: var(--chi-font-weight-label);
+  color: var(--chi-color-accent-tech);
+  font-weight: var(--chi-font-weight-card-title);
+  border-bottom-color: var(--chi-color-accent-tech);
+}
+/* 進階版：手機寬度導覽收進漢堡下拉（規格 §5.1／§5.2），桌面維持副導覽列。
+   行動優先：預設手機版，min-width 768px 切桌面（斷點定案，不用反向寫法）。 */
+.chi-header { position: relative; }
+.chi-subnav { display: none; }
+.chi-header__menu {
+  position: absolute;
+  top: calc(100% + var(--chi-space-2));
+  left: var(--chi-space-4);
+  right: var(--chi-space-4);
+  z-index: 50;
+}
+@media (min-width: 768px) {
+  .chi-subnav { display: flex; }
+  .chi-header .chi-header__menu-btn { display: none; }
+  .chi-header .chi-header__menu { display: none; }
 }
 
 /* --- footer/footer.css --- */
@@ -93,10 +113,10 @@
   justify-content: space-between;
   gap: var(--chi-space-4);
   padding: var(--chi-space-4);
-  color: var(--chi-color-text-muted);
+  color: var(--chi-color-text-faint);
   font-size: var(--chi-font-size-caption);
   line-height: var(--chi-font-line-height-caption);
-  border-top: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-top: var(--chi-base-border-default-width) solid var(--chi-color-line);
 }
 
 /* --- sidebar/sidebar.css --- */
@@ -123,7 +143,7 @@
   height: 100vh;
   height: 100dvh; /* 手機瀏覽器網址列收放時跟著實際可視高度走，抽屜底部的切換鈕才不會被推出畫面；100vh 為舊瀏覽器 fallback。 */
   background: var(--chi-sidebar-background);
-  border-right: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-right: var(--chi-base-border-default-width) solid var(--chi-color-line);
   transform: translateX(-100%);
   transition: transform var(--chi-duration-base) ease;
 }
@@ -151,7 +171,7 @@ html.chi-sidebar-open body {
   gap: var(--chi-space-2);
   height: var(--chi-layout-header-height);
   padding: 0 var(--chi-space-2) 0 var(--chi-space-4);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
   box-shadow: inset 0 var(--chi-base-border-accent-offset) 0 var(--chi-color-brand);
   flex: 0 0 auto;
 }
@@ -162,7 +182,7 @@ html.chi-sidebar-open body {
   color: var(--chi-color-text-primary);
   text-decoration: none;
   font-size: var(--chi-font-size-label);
-  font-weight: var(--chi-font-weight-label);
+  font-weight: var(--chi-font-weight-display);
   line-height: var(--chi-font-line-height-label);
   min-width: 0;
 }
@@ -193,10 +213,10 @@ html.chi-sidebar-open body {
   min-width: var(--chi-size-touch-min);
   min-height: var(--chi-size-touch-min);
   padding: 0;
-  background: var(--chi-color-surface);
+  background: transparent;
   color: var(--chi-color-text-primary);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-md);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-tile);
   cursor: pointer;
   flex: 0 0 auto;
 }
@@ -222,7 +242,8 @@ html.chi-sidebar-open body {
   padding: 0 var(--chi-space-2);
   color: var(--chi-color-text-secondary);
   text-decoration: none;
-  border-radius: var(--chi-radius-md);
+  border-radius: var(--chi-radius-tile);
+  font-weight: var(--chi-font-weight-label);
 }
 .chi-sidebar__nav a[aria-current="page"] {
   color: var(--chi-sidebar-text-active);
@@ -247,8 +268,8 @@ html.chi-sidebar-open body {
   gap: var(--chi-space-2);
   height: var(--chi-layout-header-height);
   padding: 0 var(--chi-space-4);
-  background: var(--chi-color-surface);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  background: var(--chi-color-panel);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line);
 }
 .chi-mobile-header .chi-sidebar__trigger {
   margin-left: calc(var(--chi-space-2) * -1);
@@ -339,20 +360,22 @@ html.chi-sidebar-open body {
 }
 
 /* --- button/button.css --- */
-/* chi-system Button — 只引 Token，不寫原始值。 */
+/* chi-system Button — 進階版切角形（規格 §4／§5.10）。只引 Token，不寫原始值。 */
 .chi-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--chi-space-2);
   min-height: var(--chi-size-control);
-  padding: 0 var(--chi-space-4);
+  padding: 0 var(--chi-space-6);
   font-size: var(--chi-font-size-body-small);
-  font-weight: var(--chi-font-weight-label);
+  font-weight: var(--chi-font-weight-card-title);
   line-height: var(--chi-font-line-height-body-small);
   border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-md);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - var(--chi-advanced-cut-corner)) 0, 100% var(--chi-advanced-cut-corner), 100% 100%, 0 100%);
   cursor: pointer;
+  transition: filter var(--chi-duration-base);
 }
 .chi-btn:focus-visible {
   outline: var(--chi-focus-width) solid var(--chi-color-focus-ring);
@@ -373,14 +396,17 @@ html.chi-sidebar-open body {
 .chi-btn--primary:active {
   background: var(--chi-button-primary-background-active);
 }
+.chi-btn--primary:hover:not(:disabled), .chi-btn--danger:hover:not(:disabled) { filter: brightness(1.06); }
 .chi-btn--secondary {
   background: var(--chi-button-secondary-background);
+  border-color: var(--chi-color-border-strong);
   color: var(--chi-button-secondary-text);
 }
 .chi-btn--ghost {
   background: var(--chi-button-ghost-background);
   color: var(--chi-button-ghost-text);
   border-color: transparent;
+  clip-path: none;
 }
 .chi-btn--danger {
   background: var(--chi-button-danger-background);
@@ -457,6 +483,408 @@ svg.chi-icon--lg {
   height: 100%;
   fill: currentColor;
 }
+
+/* --- advanced/advanced.css --- */
+/* chi-system Advanced — 進階版設計語言（規格：docs/ADVANCED.md）。
+ * miHoYo 科技感骨幹＋工具密度：網格底、巨大白字、淺藍點綴、菱形浮水印、
+ * 切角按鈕、膠囊標籤、選中底線。只引 Token，不寫原始值。 */
+
+/* ---------- Hero 與母題 ---------- */
+.chi-hero {
+  position: relative;
+  padding: var(--chi-space-8) 0 var(--chi-space-6);
+  overflow: hidden;
+}
+.chi-eyebrow {
+  font-size: var(--chi-font-size-eyebrow);
+  font-weight: var(--chi-font-weight-eyebrow);
+  letter-spacing: var(--chi-font-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--chi-color-text-faint);
+  position: relative;
+  z-index: 1;
+}
+.chi-eyebrow--tech { color: var(--chi-color-accent-tech); letter-spacing: var(--chi-font-tracking-kicker); }
+.chi-display {
+  font-size: var(--chi-font-size-hero-mobile);
+  line-height: var(--chi-font-line-height-display);
+  font-weight: var(--chi-font-weight-display);
+  letter-spacing: var(--chi-font-tracking-display);
+  color: var(--chi-color-text);
+  margin: var(--chi-space-3) 0;
+  position: relative;
+  z-index: 1;
+}
+.chi-display b, .chi-display .chi-accent-char { color: var(--chi-color-accent-tech); font-weight: inherit; }
+@media (min-width: 768px) {
+  .chi-display { font-size: var(--chi-font-size-display); }
+}
+.chi-hero__sub {
+  color: var(--chi-color-text-muted);
+  max-width: var(--chi-layout-hero-max);
+  position: relative;
+  z-index: 1;
+}
+.chi-watermark {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: var(--chi-advanced-watermark-size);
+  font-weight: var(--chi-font-weight-display);
+  font-style: italic;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: var(--chi-advanced-watermark-stroke) var(--chi-color-watermark);
+  transform: rotate(-14deg);
+  pointer-events: none;
+  z-index: 0;
+}
+.chi-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--chi-space-3);
+  margin: var(--chi-space-6) 0 var(--chi-space-4);
+}
+.chi-section-head h2 {
+  font-size: var(--chi-font-size-section-title);
+  font-weight: var(--chi-font-weight-section-title);
+  letter-spacing: var(--chi-font-tracking-section);
+  margin: 0;
+}
+.chi-section-head .chi-eyebrow { color: var(--chi-color-accent-tech); }
+.chi-section-head__more { margin-left: auto; }
+
+/* ---------- 漢堡選單（齊調定版：三根等長細線、中間點綴色、無框） ---------- */
+.chi-hamburger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  width: var(--chi-advanced-hamburger-width);
+  height: var(--chi-advanced-hamburger-height);
+  padding: var(--chi-space-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex: none;
+}
+.chi-hamburger i {
+  display: block;
+  height: var(--chi-advanced-hamburger-line);
+  width: 100%;
+  background: var(--chi-color-text-primary);
+  margin: calc(var(--chi-advanced-hamburger-gap) / 2) 0;
+  transition: transform var(--chi-duration-base), opacity var(--chi-duration-base);
+}
+.chi-hamburger i:nth-child(2) { background: var(--chi-color-accent-tech); }
+.chi-hamburger[aria-expanded="true"] i:nth-child(1) {
+  transform: translateY(calc(var(--chi-advanced-hamburger-gap) + var(--chi-advanced-hamburger-line))) rotate(45deg);
+}
+.chi-hamburger[aria-expanded="true"] i:nth-child(2) { opacity: var(--chi-advanced-hidden-opacity); }
+.chi-hamburger[aria-expanded="true"] i:nth-child(3) {
+  transform: translateY(calc((var(--chi-advanced-hamburger-gap) + var(--chi-advanced-hamburger-line)) * -1)) rotate(-45deg);
+}
+.chi-hamburger:focus-visible {
+  outline: var(--chi-focus-width) solid var(--chi-color-focus-ring);
+  outline-offset: var(--chi-focus-offset);
+}
+.chi-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--chi-color-panel-strong);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-advanced-menu-radius);
+  box-shadow: var(--chi-shadow-overlay);
+  padding: var(--chi-space-2);
+}
+.chi-menu.open { display: flex; }
+.chi-menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--chi-space-3);
+  padding: var(--chi-space-3) var(--chi-space-4);
+  font-size: var(--chi-advanced-menu-link-size);
+  font-weight: var(--chi-font-weight-card-title);
+  color: var(--chi-color-text-primary);
+  text-decoration: none;
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line-soft);
+}
+.chi-menu a:last-child { border-bottom: none; }
+.chi-menu a[aria-current="page"] { color: var(--chi-color-accent-tech); }
+.chi-menu__no {
+  font-family: var(--chi-font-mono);
+  font-size: var(--chi-font-size-caption);
+  color: var(--chi-color-accent-tech);
+}
+
+/* ---------- 搜尋列與命令面板 ---------- */
+.chi-search {
+  display: flex;
+  align-items: center;
+  gap: var(--chi-space-3);
+  background: var(--chi-color-panel-strong);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-advanced-search-radius);
+  box-shadow: var(--chi-shadow-raised);
+  padding: var(--chi-space-4);
+  color: var(--chi-color-text-faint);
+}
+.chi-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--chi-color-text-primary);
+  font: inherit;
+}
+.chi-search input::placeholder { color: var(--chi-color-text-faint); }
+.chi-search input:focus { outline: none; }
+.chi-search:focus-within {
+  outline: var(--chi-focus-width) solid var(--chi-color-focus-ring);
+  outline-offset: var(--chi-focus-offset);
+}
+.chi-kbd {
+  font-family: inherit;
+  font-size: var(--chi-font-size-caption);
+  font-weight: var(--chi-font-weight-label);
+  color: var(--chi-color-text-secondary);
+  background: var(--chi-color-panel-muted);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-bottom-width: var(--chi-base-border-indicator-width);
+  border-radius: var(--chi-advanced-kbd-radius);
+  padding: 0 var(--chi-space-2);
+  white-space: nowrap;
+}
+.chi-command {
+  background: var(--chi-color-panel-strong);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-overlay);
+  box-shadow: var(--chi-shadow-overlay);
+  overflow: hidden;
+}
+.chi-command__group {
+  font-size: var(--chi-font-size-caption);
+  font-weight: var(--chi-font-weight-eyebrow);
+  letter-spacing: var(--chi-font-tracking-tag);
+  color: var(--chi-color-text-faint);
+  padding: var(--chi-space-4) var(--chi-space-5) var(--chi-space-1);
+}
+.chi-command__item {
+  display: flex;
+  align-items: center;
+  gap: var(--chi-space-3);
+  padding: var(--chi-space-3) var(--chi-space-5);
+  font-weight: var(--chi-font-weight-label);
+  color: var(--chi-color-text-primary);
+  text-decoration: none;
+}
+.chi-command__item small { color: var(--chi-color-text-faint); font-weight: var(--chi-font-weight-body); }
+.chi-command__type { margin-left: auto; color: var(--chi-color-text-faint); font-size: var(--chi-font-size-caption); }
+.chi-command__item[aria-selected="true"] { background: var(--chi-color-panel); }
+
+/* ---------- 分類標籤列 ---------- */
+.chi-taglist {
+  display: flex;
+  gap: var(--chi-space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: var(--chi-space-1);
+}
+.chi-tag {
+  flex: none;
+  font-size: var(--chi-font-size-tag);
+  font-weight: var(--chi-font-weight-label);
+  color: var(--chi-color-text-muted);
+  background: none;
+  border: var(--chi-base-border-default-width) solid transparent;
+  border-radius: var(--chi-advanced-chip-radius);
+  padding: var(--chi-space-2) var(--chi-space-4);
+  cursor: pointer;
+  font-family: inherit;
+}
+.chi-tag[aria-selected="true"], .chi-tag[aria-pressed="true"] {
+  background: var(--chi-color-panel-muted);
+  border-color: var(--chi-color-brand);
+  color: var(--chi-color-accent);
+  font-weight: var(--chi-font-weight-card-title);
+}
+.chi-tag:focus-visible {
+  outline: var(--chi-focus-width) solid var(--chi-color-focus-ring);
+  outline-offset: var(--chi-focus-offset);
+}
+
+/* ---------- 連結卡（工具型標準卡） ---------- */
+.chi-link-cards { display: flex; flex-direction: column; gap: var(--chi-space-3); }
+.chi-link-card {
+  display: flex;
+  align-items: center;
+  gap: var(--chi-space-3);
+  background: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-advanced-link-card-radius);
+  padding: var(--chi-space-3) var(--chi-space-4);
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--chi-duration-base);
+}
+.chi-link-card:hover, .chi-link-card:focus-visible { border-color: var(--chi-color-brand); }
+.chi-link-card__fav {
+  width: var(--chi-advanced-favicon-size);
+  height: var(--chi-advanced-favicon-size);
+  border-radius: var(--chi-advanced-favicon-radius);
+  background: var(--chi-color-panel-muted);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--chi-font-weight-display);
+  font-style: italic;
+  color: var(--chi-color-accent-tech);
+  flex: none;
+  overflow: hidden;
+}
+.chi-link-card__fav img { width: 100%; height: 100%; object-fit: contain; }
+.chi-link-card__name { font-size: var(--chi-font-size-card-title); font-weight: var(--chi-font-weight-card-title); }
+.chi-link-card__desc { font-size: var(--chi-font-size-caption); color: var(--chi-color-text-muted); }
+.chi-link-card__star {
+  position: absolute;
+  top: var(--chi-space-2);
+  right: var(--chi-space-3);
+  color: var(--chi-color-text-faint);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+.chi-link-card__star[aria-pressed="true"] { color: var(--chi-color-brand); }
+
+/* ---------- 統計卡（金色只給關鍵數字） ---------- */
+.chi-stats { display: grid; grid-template-columns: 1fr; gap: var(--chi-space-3); }
+@media (min-width: 768px) { .chi-stats { grid-template-columns: repeat(3, 1fr); } }
+.chi-stat {
+  background: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-advanced-stat-radius);
+  padding: var(--chi-space-4) var(--chi-space-5);
+}
+.chi-stat__label {
+  font-size: var(--chi-font-size-caption);
+  font-weight: var(--chi-font-weight-eyebrow);
+  letter-spacing: var(--chi-font-tracking-stat-label);
+  color: var(--chi-color-text-faint);
+}
+.chi-stat__num {
+  font-size: var(--chi-font-size-stat);
+  font-weight: var(--chi-font-weight-stat);
+  font-variant-numeric: tabular-nums;
+  color: var(--chi-color-gold);
+  line-height: var(--chi-font-line-height-section-title);
+}
+.chi-stat__desc { font-size: var(--chi-font-size-caption); color: var(--chi-color-text-muted); }
+
+/* ---------- 卡片格（展示型，漸層只准縮圖與膠囊） ---------- */
+.chi-card-grid { display: grid; grid-template-columns: 1fr; gap: var(--chi-space-3); }
+@media (min-width: 768px) { .chi-card-grid { grid-template-columns: repeat(3, 1fr); } }
+.chi-grid-card {
+  background: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-advanced-grid-card-radius);
+  overflow: hidden;
+}
+.chi-grid-card__thumb {
+  height: var(--chi-advanced-thumb-height);
+  background: linear-gradient(135deg, var(--chi-color-gradient-start), var(--chi-color-gradient-end));
+}
+.chi-grid-card__thumb--mid { background: linear-gradient(135deg, var(--chi-color-gradient-mid), var(--chi-color-gradient-start)); }
+.chi-grid-card__thumb--brand { background: linear-gradient(135deg, var(--chi-color-brand), var(--chi-color-gradient-mid)); }
+.chi-grid-card__in { padding: var(--chi-space-4); }
+.chi-chip {
+  display: inline-block;
+  font-size: var(--chi-font-size-caption);
+  font-weight: var(--chi-font-weight-eyebrow);
+  letter-spacing: var(--chi-font-tracking-tag);
+  color: var(--chi-color-on-gradient);
+  background: linear-gradient(90deg, var(--chi-color-gradient-start), var(--chi-color-gradient-end));
+  border-radius: var(--chi-radius-full);
+  padding: 0 var(--chi-space-3);
+  margin-bottom: var(--chi-space-2);
+}
+
+/* ---------- 高密度清單列 ---------- */
+.chi-data-list {
+  background: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-panel);
+  padding: var(--chi-space-1) var(--chi-space-5);
+  list-style: none;
+  margin: 0;
+}
+.chi-data-row {
+  display: flex;
+  align-items: center;
+  gap: var(--chi-space-3);
+  padding: var(--chi-space-3) 0;
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line-soft);
+  font-size: var(--chi-font-size-list);
+  font-weight: var(--chi-font-weight-label);
+  color: var(--chi-color-text-primary);
+}
+.chi-data-row:last-child { border-bottom: none; }
+.chi-data-row__no {
+  font-family: var(--chi-font-mono);
+  font-size: var(--chi-font-size-caption);
+  color: var(--chi-color-accent-tech);
+  width: var(--chi-advanced-no-width);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.chi-data-row small { color: var(--chi-color-text-faint); font-weight: var(--chi-font-weight-body); }
+.chi-dot { width: var(--chi-advanced-dot-size); height: var(--chi-advanced-dot-size); border-radius: var(--chi-radius-full); flex: none; }
+.chi-dot--success { background: var(--chi-color-success); }
+.chi-dot--warning { background: var(--chi-color-warning); }
+.chi-dot--danger { background: var(--chi-color-danger); }
+.chi-status-tag {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--chi-space-2);
+  font-size: var(--chi-font-size-caption);
+  font-weight: var(--chi-font-weight-label);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-full);
+  padding: 0 var(--chi-space-3);
+  white-space: nowrap;
+}
+
+/* ---------- 圖示磚與紅點 ---------- */
+.chi-tile {
+  width: var(--chi-advanced-tile-size);
+  height: var(--chi-advanced-tile-size);
+  border-radius: var(--chi-radius-tile);
+  background: var(--chi-color-panel-muted);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-brand);
+  color: var(--chi-color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--chi-font-weight-display);
+  flex: none;
+  position: relative;
+}
+.chi-red-dot {
+  position: absolute;
+  top: calc(var(--chi-space-1) * -1);
+  right: calc(var(--chi-space-1) * -1);
+  width: var(--chi-advanced-dot-size);
+  height: var(--chi-advanced-dot-size);
+  border-radius: var(--chi-radius-full);
+  background: var(--chi-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chi-hamburger i, .chi-link-card { transition: none; }
+}
+.chi-bg { background-color: var(--chi-color-bg); }
 
 /* --- base/base.css --- */
 /* chi-system base.css — 文件基礎＋表單／Tabs／卡片／清單／表格／徽章／對話框／資料狀態
@@ -783,17 +1211,17 @@ svg.chi-icon--lg {
 
 /* selected：底線、字重與顏色並行，不只靠顏色（SPEC.md 7.7） */
 .chi-tab[aria-selected="true"] {
-  color: var(--chi-color-text-primary);
-  font-weight: var(--chi-font-weight-section-title);
-  border-bottom-color: var(--chi-color-accent);
+  color: var(--chi-color-accent-tech);
+  font-weight: var(--chi-font-weight-card-title);
+  border-bottom-color: var(--chi-color-accent-tech);
 }
 
 /* ---------- 卡片 ---------- */
 
 .chi-card {
-  background-color: var(--chi-color-surface);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-lg);
+  background-color: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-card);
   padding: var(--chi-space-5);
   box-shadow: var(--chi-shadow-whisper);
 }
@@ -829,8 +1257,7 @@ svg.chi-icon--lg {
 }
 
 .chi-card--clickable:hover {
-  border-color: var(--chi-color-border-strong);
-  box-shadow: var(--chi-shadow-raised);
+  border-color: var(--chi-color-brand);
 }
 
 /* ---------- 清單與表格 ---------- */
@@ -839,9 +1266,9 @@ svg.chi-icon--lg {
   list-style: none;
   margin: 0;
   padding: 0;
-  background-color: var(--chi-color-surface);
-  border: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
-  border-radius: var(--chi-radius-lg);
+  background-color: var(--chi-color-panel);
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
+  border-radius: var(--chi-radius-panel);
   overflow: hidden;
 }
 
@@ -851,8 +1278,9 @@ svg.chi-icon--lg {
   gap: var(--chi-space-3);
   min-height: var(--chi-size-list-row);
   padding: var(--chi-space-2) var(--chi-space-4);
-  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-border-subtle);
+  border-bottom: var(--chi-base-border-default-width) solid var(--chi-color-line-soft);
   color: var(--chi-color-text-primary);
+  font-weight: var(--chi-font-weight-label);
 }
 
 .chi-list__item:last-child {
@@ -922,6 +1350,7 @@ svg.chi-icon--lg {
 /* ---------- 徽章與狀態 ---------- */
 
 .chi-badge {
+  border: var(--chi-base-border-default-width) solid var(--chi-color-line);
   display: inline-flex;
   align-items: center;
   gap: var(--chi-space-1);
@@ -1077,11 +1506,16 @@ svg.chi-icon--lg {
 /* ---------- 文件基礎（v2 新增，舊 repo 沒有 body 樣式） ---------- */
 body {
   margin: 0;
-  background: var(--chi-color-canvas);
+  background-color: var(--chi-color-canvas);
+  background-image:
+    linear-gradient(var(--chi-color-grid-line) var(--chi-base-border-default-width), transparent var(--chi-base-border-default-width)),
+    linear-gradient(90deg, var(--chi-color-grid-line) var(--chi-base-border-default-width), transparent var(--chi-base-border-default-width));
+  background-size: var(--chi-layout-grid-size) var(--chi-layout-grid-size);
   color: var(--chi-color-text-primary);
   font-family: var(--chi-font-sans);
   font-size: var(--chi-font-size-body);
   line-height: var(--chi-font-line-height-body);
+  font-variant-numeric: tabular-nums;
 }
 a {
   color: var(--chi-color-accent);
@@ -1092,12 +1526,14 @@ a {
   padding: var(--chi-space-5) var(--chi-space-4);
 }
 .chi-main h1 {
+  letter-spacing: var(--chi-font-tracking-display);
   font-size: var(--chi-font-size-page-title);
   line-height: var(--chi-font-line-height-page-title);
   font-weight: var(--chi-font-weight-page-title);
   margin: 0 0 var(--chi-space-4);
 }
 .chi-main h2 {
+  letter-spacing: var(--chi-font-tracking-section);
   font-size: var(--chi-font-size-section-title);
   line-height: var(--chi-font-line-height-section-title);
   font-weight: var(--chi-font-weight-section-title);
