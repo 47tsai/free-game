@@ -411,12 +411,12 @@
       "external_product_id": "my-time-at-sandrock",
       "id": "game_bac902f9-2d03-50a9-bffe-1e4d70fd14b0",
       "normalized_title": "my time at sandrock",
-      "offer_end_at": null,
+      "offer_end_at": "2026-12-19T00:00:00+08:00",
       "platform": "epic",
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/my-time-at-sandrock",
       "title": "My Time at Sandrock",
-      "updated_at": "2026-12-18T00:18:51.939141Z"
+      "updated_at": "2026-12-18T10:01:37.460213Z"
     },
     {
       "added_at": "2026-12-04T04:01:26.293564Z",
@@ -666,5 +666,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T00:18:52.302741Z"
+  "updated_at": "2026-12-18T10:01:37.710613Z"
 }
