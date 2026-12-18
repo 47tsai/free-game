@@ -717,8 +717,8 @@
       "idempotency_key": "claimed:game_4213f34f-8363-5b59-9921-3a0d2be2d533:2026-12-18T15:05:51Z:discord",
       "last_error": null,
       "notification_type": "offer_updated",
-      "sent_at": null,
-      "status": "pending"
+      "sent_at": "2026-12-18T19:35:10.452632Z",
+      "status": "sent"
     },
     {
       "attempt_count": 1,
@@ -866,5 +866,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T19:35:08.642669Z"
+  "updated_at": "2026-12-18T19:35:10.689320Z"
 }
