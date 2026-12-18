@@ -77,6 +77,24 @@
       "updated_at": "2026-12-04T04:01:26.294358Z"
     },
     {
+      "added_at": "2026-12-18T19:35:04.323284Z",
+      "article_url": null,
+      "claim_notification_pending": true,
+      "claim_source": "fgc",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-18T15:05:51Z",
+      "cover_image_url": null,
+      "created_at": "2026-12-18T19:35:04.323284Z",
+      "external_product_id": null,
+      "id": "game_4213f34f-8363-5b59-9921-3a0d2be2d533",
+      "normalized_title": "circle empires",
+      "platform": "gog",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.gog.com/en",
+      "title": "Circle Empires",
+      "updated_at": "2026-12-18T19:35:04.323284Z"
+    },
+    {
       "added_at": "2026-11-18T10:01:33.180730Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83383/steam-the-ghost-of-solaris-free-to-paid",
       "claim_notification_pending": false,
@@ -666,5 +684,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T10:01:37.710613Z"
+  "updated_at": "2026-12-18T19:35:04.776604Z"
 }
