@@ -2,7 +2,7 @@
 
 - Version: **v2.0.0**
 - Source repository: https://github.com/47tsai/chi-system
-- Pinned source commit: `ea0627330fa4d0ed3f8c9509c90928b1bea7d328`
+- Pinned source commit: `11cda90f35b8e7ce3bdce6791d365d6ccaaff341`
 
 Vendored generated assets:
 - `tokens.css`
