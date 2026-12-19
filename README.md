@@ -26,7 +26,7 @@ DLC/add-on-only articles are skipped rather than stored or treated as extraction
 ## Website design system
 
 The static site uses CHI Design System **v2.0.0** (advanced), pinned to commit
-`11cda90f35b8e7ce3bdce6791d365d6ccaaff341` from `47tsai/chi-system`. Its generated distribution files
+`cafb978f97a9791f4354a9bcdce7fa287d0d0de8` from `47tsai/chi-system`. Its generated distribution files
 are vendored under `site/chi-system/` so the website does not depend on a
 floating branch or a cross-site runtime request. Shared tokens, components,
 and theme behavior are owned by CHI; `site/fg.css` contains only Free Game
