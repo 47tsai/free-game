@@ -399,6 +399,24 @@
       "updated_at": "2026-12-09T16:01:27.498653Z"
     },
     {
+      "added_at": "2026-12-19T00:10:53.097547Z",
+      "article_url": null,
+      "claim_notification_pending": true,
+      "claim_source": "fgc",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-18T21:12:02Z",
+      "cover_image_url": null,
+      "created_at": "2026-12-19T00:10:53.097547Z",
+      "external_product_id": "5711280",
+      "id": "game_ac400ac6-575b-5df1-8127-405ebace4746",
+      "normalized_title": "vampire party",
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/5711280/Vampire_Party/",
+      "title": "Vampire Party",
+      "updated_at": "2026-12-19T00:10:53.097547Z"
+    },
+    {
       "added_at": "2026-12-07T14:38:21.552814Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83781/steam-free-animal-adventure-golden-egg-update-going-paid-party-game",
       "claim_notification_pending": false,
@@ -684,5 +702,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T19:35:12.619083Z"
+  "updated_at": "2026-12-19T00:10:53.568727Z"
 }
