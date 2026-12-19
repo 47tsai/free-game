@@ -280,6 +280,21 @@ class FourGamersArticleAnalyzer:
                 continue
             if not title and len(links) == 1 and len(headline_titles) == 1:
                 title = self._clean_name(headline_titles[0])
+            if not title and len(links) == 1 and len(headline_titles) > 1:
+                # 4Gamers 84086: the headline names the developer's older
+                # game and the new free game (《吸血鬼倖存者》開發商派對
+                # 新作《Vampire Party》48小時限時免費) but the article has
+                # a single untitled Steam widget, so the count-matching
+                # rule above cannot map a title and the whole ingest run
+                # failed. Only the title the headline itself ties to the
+                # free claim (immediately followed by 限免/限時免費/免費)
+                # may be used, and only when exactly one title qualifies.
+                title = self._free_claim_headline_title(
+                    observation.raw_title or "", headline_titles
+                )
+            if title and self._is_dlc_candidate(title, " ".join(parser.body_text)):
+                dlc_skipped += 1
+                continue
             if not title:
                 title = untitled_title_by_index.get(link_index, "")
             if not title:
@@ -685,6 +700,28 @@ class FourGamersArticleAnalyzer:
         if not matches:
             matches = re.findall(r"[「『]([^「」『』]{1,200})[」』]", title)
         return list(dict.fromkeys(item.strip() for item in matches if item.strip()))
+
+    @classmethod
+    def _free_claim_headline_title(cls, headline: str, titles: list[str]) -> str:
+        """Return the one headline title tied to the free claim, else "".
+
+        A title qualifies when the headline puts a free-offer phrase right
+        after it (《Vampire Party》48小時限時免費). Titles mentioned only
+        as context (the developer's previous game) do not qualify. If zero
+        or several titles qualify the mapping is ambiguous and no title is
+        returned, preserving the skip-untitled behaviour.
+        """
+        qualified = []
+        for title in titles:
+            pattern = (
+                rf"《{re.escape(title)}》[^《》]{{0,16}}?"
+                r"(?:限時免費|限免|免費領取|免費取得|免費遊玩|免費)"
+            )
+            if re.search(pattern, headline):
+                qualified.append(title)
+        if len(qualified) != 1:
+            return ""
+        return cls._clean_name(qualified[0])
 
     @staticmethod
     def _external_product_id(platform: str, path: str) -> str | None:

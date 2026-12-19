@@ -384,6 +384,48 @@ def test_untitled_links_are_skipped_when_title_count_does_not_match():
     assert result == ()
 
 
+def test_single_widget_with_context_title_in_headline_84086():
+    # Regression: 4Gamers 84086 headline names the developer's older game
+    # plus the new free game, but the article embeds one untitled Steam
+    # widget. Count-matching (1 link vs 2 titles) skipped it, the article
+    # failed extraction, and every ingest run exited 1 from 2026-12-19
+    # 04:17 Taipei onward. Only the title tied to the free claim maps.
+    html = """
+    <html><body>
+      <p>《吸血鬼倖存者》開發商新作《Vampire Party》限時免費。</p>
+      <iframe src="https://store.steampowered.com/widget/5711280/" width="646" height="190"></iframe>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(
+        observation(
+            title="Steam限免：《吸血鬼倖存者》開發商派對新作《Vampire Party》48小時限時免費 拿大蒜石頭砸朋友",
+            url="https://www.4gamers.com.tw/news/detail/84086/vampire-party",
+        ),
+        html,
+    )
+
+    assert len(result) == 1
+    assert result[0].title == "Vampire Party"
+    assert result[0].platform == "steam"
+    assert result[0].external_product_id == "5711280"
+
+
+def test_single_widget_ambiguous_free_claim_titles_are_skipped():
+    # Guard: when two headline titles both sit next to a free claim, the
+    # single widget cannot be attributed safely and stays skipped.
+    html = """
+    <html><body>
+      <iframe src="https://store.steampowered.com/widget/5711280/"></iframe>
+    </body></html>
+    """
+    result = FourGamersArticleAnalyzer().analyze(
+        observation(title="Steam限免：《甲遊戲》限時免費、《乙遊戲》也免費領取"),
+        html,
+    )
+
+    assert result == ()
+
+
 def test_dlc_only_article_83848_yields_no_candidates_and_is_flagged():
     # Regression: 4Gamers article 83848 offers only the Dave the Diver
     # Godzilla DLC. Its 3 Steam widget iframes are untitled (and 3 titles
