@@ -401,7 +401,7 @@
     {
       "added_at": "2026-12-19T00:10:53.097547Z",
       "article_url": null,
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "fgc",
       "claim_status": "claimed",
       "claimed_at": "2026-12-18T21:12:02Z",
@@ -414,7 +414,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/5711280/Vampire_Party/",
       "title": "Vampire Party",
-      "updated_at": "2026-12-19T00:10:53.097547Z"
+      "updated_at": "2026-12-19T00:11:00.100737Z"
     },
     {
       "added_at": "2026-12-07T14:38:21.552814Z",
@@ -702,5 +702,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:10:53.568727Z"
+  "updated_at": "2026-12-19T00:11:00.311007Z"
 }
