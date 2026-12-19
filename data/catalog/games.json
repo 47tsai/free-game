@@ -400,21 +400,22 @@
     },
     {
       "added_at": "2026-12-19T00:10:53.097547Z",
-      "article_url": null,
+      "article_url": "https://www.4gamers.com.tw/news/detail/84086/vampire-survivors-creator--3d-party-game-vampire-party-is-free-to-keep-on-steam-for-48-hours",
       "claim_notification_pending": false,
       "claim_source": "fgc",
       "claim_status": "claimed",
       "claimed_at": "2026-12-18T21:12:02Z",
-      "cover_image_url": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/8c7e8e59-6726-40c8-815d-b3eef39404c0.jpg",
       "created_at": "2026-12-19T00:10:53.097547Z",
       "external_product_id": "5711280",
       "id": "game_ac400ac6-575b-5df1-8127-405ebace4746",
       "normalized_title": "vampire party",
+      "offer_end_at": "2026-12-21T00:00:00+08:00",
       "platform": "steam",
       "reminder_last_sent_at": null,
-      "store_url": "https://store.steampowered.com/app/5711280/Vampire_Party/",
+      "store_url": "https://store.steampowered.com/app/5711280/",
       "title": "Vampire Party",
-      "updated_at": "2026-12-19T00:11:00.100737Z"
+      "updated_at": "2026-12-19T04:44:17.180390Z"
     },
     {
       "added_at": "2026-12-07T14:38:21.552814Z",
@@ -702,5 +703,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:11:00.311007Z"
+  "updated_at": "2026-12-19T04:44:17.364068Z"
 }
