@@ -249,7 +249,7 @@
     {
       "added_at": "2026-12-19T22:01:43.875341Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84104/1000xresist-free-to-claim-for-24-hours-on-epic-games-store",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-20T01:44:31.783Z",
@@ -263,7 +263,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/1000xresist-fd0537",
       "title": "1000xRESIST",
-      "updated_at": "2026-12-20T01:44:31.783Z"
+      "updated_at": "2026-12-20T04:01:30.810531Z"
     },
     {
       "added_at": "2026-12-15T04:01:38.212940Z",
@@ -722,5 +722,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T01:44:31.783Z"
+  "updated_at": "2026-12-20T04:01:31.080598Z"
 }
