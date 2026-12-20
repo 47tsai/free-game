@@ -171,6 +171,25 @@
       "updated_at": "2026-12-03T16:01:26.875055Z"
     },
     {
+      "added_at": "2026-12-20T19:45:56.098783Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84119/epic-games-store-holiday-giveaway-graveyard-keeper-is-free-to-claim-for-24-hours",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/6efe26ad-2e0c-428a-855b-148a8da64402.jpg",
+      "created_at": "2026-12-20T19:45:56.098783Z",
+      "external_product_id": "graveyard-keeper-fa5116",
+      "id": "game_66dfec3d-6409-53c1-bcd0-64e1b7a118b8",
+      "normalized_title": "graveyard keeper",
+      "offer_end_at": "2026-12-22T00:00:00+08:00",
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/graveyard-keeper-fa5116",
+      "title": "Graveyard Keeper",
+      "updated_at": "2026-12-20T19:45:56.098783Z"
+    },
+    {
       "added_at": "2026-11-26T22:01:23.496345Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83537/bread-and-fred-is-free-to-keep-on-epic-games-store-this-week",
       "claim_notification_pending": false,
@@ -722,5 +741,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T04:01:31.080598Z"
+  "updated_at": "2026-12-20T19:45:56.400227Z"
 }
