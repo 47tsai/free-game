@@ -173,10 +173,10 @@
     {
       "added_at": "2026-12-20T19:45:56.098783Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84119/epic-games-store-holiday-giveaway-graveyard-keeper-is-free-to-claim-for-24-hours",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-21T08:04:07.288Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/6efe26ad-2e0c-428a-855b-148a8da64402.jpg",
       "created_at": "2026-12-20T19:45:56.098783Z",
       "external_product_id": "graveyard-keeper-fa5116",
@@ -187,7 +187,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/graveyard-keeper-fa5116",
       "title": "Graveyard Keeper",
-      "updated_at": "2026-12-20T19:45:56.098783Z"
+      "updated_at": "2026-12-21T08:04:07.288Z"
     },
     {
       "added_at": "2026-11-26T22:01:23.496345Z",
@@ -741,5 +741,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T19:45:56.400227Z"
+  "updated_at": "2026-12-21T08:04:07.288Z"
 }
