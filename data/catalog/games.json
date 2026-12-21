@@ -41,7 +41,7 @@
     {
       "added_at": "2026-12-21T22:01:42.589976Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84129/demonic-mahjong-is-free-to-claim-for-24-hours-on-epic-games-store",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-21T22:28:22.527Z",
@@ -55,7 +55,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/demonic-mahjong-b2778d",
       "title": "我在地府打麻將",
-      "updated_at": "2026-12-21T22:28:22.527Z"
+      "updated_at": "2026-12-21T22:50:15.083083Z"
     },
     {
       "added_at": "2026-12-04T04:01:26.293658Z",
@@ -760,5 +760,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:28:22.527Z"
+  "updated_at": "2026-12-21T22:50:15.355980Z"
 }
