@@ -39,6 +39,25 @@
       "updated_at": "2026-11-07T00:32:33.454840Z"
     },
     {
+      "added_at": "2026-12-21T22:01:42.589976Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84129/demonic-mahjong-is-free-to-claim-for-24-hours-on-epic-games-store",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/b422e35e-38d7-498b-9fd7-2d0fb680f0f0.jpg",
+      "created_at": "2026-12-21T22:01:42.589976Z",
+      "external_product_id": "demonic-mahjong-b2778d",
+      "id": "game_18b674cc-6d61-5aa8-a755-475a5824aa55",
+      "normalized_title": "我在地府打麻將",
+      "offer_end_at": "2026-12-23T00:00:00+08:00",
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/demonic-mahjong-b2778d",
+      "title": "我在地府打麻將",
+      "updated_at": "2026-12-21T22:01:42.589976Z"
+    },
+    {
       "added_at": "2026-12-04T04:01:26.293658Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83720/epic-games-holiday-free-games-2026-strange-antiquities-taiwan-region-lock",
       "claim_notification_pending": false,
@@ -741,5 +760,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T10:01:39.802594Z"
+  "updated_at": "2026-12-21T22:01:42.873770Z"
 }
