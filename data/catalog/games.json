@@ -740,6 +740,25 @@
       "updated_at": "2026-12-07T12:53:47.263381Z"
     },
     {
+      "added_at": "2026-12-22T21:14:14.543877Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84151/dungeon-clawler-is-free-to-keep-on-epic-games-store-for-24hr",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/9f0394a9-83b6-4f3f-b2d6-3c1b2ac1bab2.jpg",
+      "created_at": "2026-12-22T21:14:14.543877Z",
+      "external_product_id": "dungeon-clawler-e9f16f",
+      "id": "game_fada8f41-d2c4-51d2-9a39-069e1ac8aa30",
+      "normalized_title": "dungeon clawler",
+      "offer_end_at": "2026-12-24T00:00:00+08:00",
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/dungeon-clawler-e9f16f",
+      "title": "Dungeon Clawler",
+      "updated_at": "2026-12-22T21:14:14.543877Z"
+    },
+    {
       "added_at": "2026-11-27T22:01:23.881290Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83565/gog-dead-age-2-free-to-claim-limited-time",
       "claim_notification_pending": false,
@@ -760,5 +779,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:50:15.355980Z"
+  "updated_at": "2026-12-22T21:14:14.792004Z"
 }
