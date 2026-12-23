@@ -494,6 +494,25 @@
       "updated_at": "2026-12-09T10:01:31.508186Z"
     },
     {
+      "added_at": "2026-12-23T21:02:11.318843Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84174/fortune-seller-is-free-to-keep-on-epic-games-store-for-24hr",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/f5873f26-e963-4454-abf4-7482e0aa75c7.jpg",
+      "created_at": "2026-12-23T21:02:11.318843Z",
+      "external_product_id": "fortune-seller-218103",
+      "id": "game_b6a5c6b1-d2bb-581b-961f-45db01d8ac2c",
+      "normalized_title": "fortune seller",
+      "offer_end_at": "2026-12-25T00:00:00+08:00",
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/fortune-seller-218103",
+      "title": "Fortune Seller",
+      "updated_at": "2026-12-23T21:02:11.318843Z"
+    },
+    {
       "added_at": "2026-12-17T20:16:13.604446Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84061/epic-games-store-holiday-giveaway-2nd-my-time-at-sandrock-free-to-claim-for-24-hours",
       "claim_notification_pending": false,
@@ -779,5 +798,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T01:08:31.985225Z"
+  "updated_at": "2026-12-23T21:02:11.526672Z"
 }
