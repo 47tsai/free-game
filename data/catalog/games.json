@@ -39,6 +39,25 @@
       "updated_at": "2026-11-07T00:32:33.454840Z"
     },
     {
+      "added_at": "2026-12-24T02:12:24.202930Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84180/steam-free-cyberarena-roguelike-mech-shooter-paid-release-multimodule-combat",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/462a5d49-76ae-4a90-b0d7-e4eae15e8590.jpg",
+      "created_at": "2026-12-24T02:12:24.202930Z",
+      "external_product_id": "3751810",
+      "id": "game_0fc432ec-34cc-50d2-9f93-fe1f7ce9d9b3",
+      "normalized_title": "cyberarena",
+      "offer_end_at": null,
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/3751810/",
+      "title": "CyberArena",
+      "updated_at": "2026-12-24T02:12:24.202930Z"
+    },
+    {
       "added_at": "2026-12-21T22:01:42.589976Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84129/demonic-mahjong-is-free-to-claim-for-24-hours-on-epic-games-store",
       "claim_notification_pending": false,
@@ -798,5 +817,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T21:02:11.526672Z"
+  "updated_at": "2026-12-24T02:12:24.418673Z"
 }
