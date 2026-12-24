@@ -41,10 +41,10 @@
     {
       "added_at": "2026-12-24T02:12:24.202930Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84180/steam-free-cyberarena-roguelike-mech-shooter-paid-release-multimodule-combat",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-24T02:13:19.701Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/462a5d49-76ae-4a90-b0d7-e4eae15e8590.jpg",
       "created_at": "2026-12-24T02:12:24.202930Z",
       "external_product_id": "3751810",
@@ -55,7 +55,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/3751810/",
       "title": "CyberArena",
-      "updated_at": "2026-12-24T02:12:24.202930Z"
+      "updated_at": "2026-12-24T02:13:19.701Z"
     },
     {
       "added_at": "2026-12-21T22:01:42.589976Z",
@@ -817,5 +817,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T02:13:17.498Z"
+  "updated_at": "2026-12-24T02:13:19.701Z"
 }
