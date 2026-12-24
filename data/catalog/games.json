@@ -515,7 +515,7 @@
     {
       "added_at": "2026-12-23T21:02:11.318843Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84174/fortune-seller-is-free-to-keep-on-epic-games-store-for-24hr",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-24T02:13:17.498Z",
@@ -529,7 +529,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/fortune-seller-218103",
       "title": "Fortune Seller",
-      "updated_at": "2026-12-24T02:13:17.498Z"
+      "updated_at": "2026-12-24T04:01:44.436751Z"
     },
     {
       "added_at": "2026-12-17T20:16:13.604446Z",
@@ -817,5 +817,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T04:01:38.625208Z"
+  "updated_at": "2026-12-24T04:01:44.582775Z"
 }
