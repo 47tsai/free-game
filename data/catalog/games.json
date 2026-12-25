@@ -41,7 +41,7 @@
     {
       "added_at": "2026-12-25T10:01:36.769104Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84200/steam-free-simple-farm-delisting-developer-2027-game-plans",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-25T10:02:35.742Z",
@@ -55,7 +55,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/1264900/",
       "title": "Simple Farm",
-      "updated_at": "2026-12-25T10:02:35.742Z"
+      "updated_at": "2026-12-25T11:18:41.746527Z"
     },
     {
       "added_at": "2026-12-24T02:12:24.202930Z",
@@ -874,5 +874,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T10:02:40.112Z"
+  "updated_at": "2026-12-25T11:18:42.067737Z"
 }
