@@ -458,7 +458,7 @@
     {
       "added_at": "2026-12-24T20:59:39.565129Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84196/sea-of-stars-sunset-edition-is-free-to-keep-on-epic-game-store-for-24hr",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-24T23:15:48.966Z",
@@ -472,7 +472,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/sea-of-stars-sunset-edition-c9cf97",
       "title": "Sea of Stars: Sunset Edition",
-      "updated_at": "2026-12-24T23:15:48.966Z"
+      "updated_at": "2026-12-25T01:09:21.746075Z"
     },
     {
       "added_at": "2026-12-07T22:01:31.031461Z",
@@ -836,5 +836,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T23:15:48.966Z"
+  "updated_at": "2026-12-25T01:09:21.893989Z"
 }
