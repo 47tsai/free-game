@@ -572,7 +572,7 @@
     {
       "added_at": "2026-12-25T20:27:33.188973Z",
       "article_url": null,
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "fgc",
       "claim_status": "claimed",
       "claimed_at": "2026-12-25T15:09:07Z",
@@ -585,7 +585,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.gog.com/en",
       "title": "Memoria",
-      "updated_at": "2026-12-25T20:27:33.188973Z"
+      "updated_at": "2026-12-25T20:27:44.960490Z"
     },
     {
       "added_at": "2026-12-23T21:02:11.318843Z",
@@ -892,5 +892,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T20:27:34.079236Z"
+  "updated_at": "2026-12-25T20:27:45.355661Z"
 }
