@@ -570,6 +570,24 @@
       "updated_at": "2026-12-09T10:01:31.508186Z"
     },
     {
+      "added_at": "2026-12-25T20:27:33.188973Z",
+      "article_url": null,
+      "claim_notification_pending": true,
+      "claim_source": "fgc",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-25T15:09:07Z",
+      "cover_image_url": null,
+      "created_at": "2026-12-25T20:27:33.188973Z",
+      "external_product_id": null,
+      "id": "game_b309fb52-7c3f-5f87-849a-d1ebd00d06a5",
+      "normalized_title": "memoria",
+      "platform": "gog",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.gog.com/en",
+      "title": "Memoria",
+      "updated_at": "2026-12-25T20:27:33.188973Z"
+    },
+    {
       "added_at": "2026-12-23T21:02:11.318843Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84174/fortune-seller-is-free-to-keep-on-epic-games-store-for-24hr",
       "claim_notification_pending": false,
@@ -874,5 +892,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:18:47.915105Z"
+  "updated_at": "2026-12-25T20:27:34.079236Z"
 }
