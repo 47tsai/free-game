@@ -382,7 +382,7 @@
     {
       "added_at": "2026-12-25T04:01:33.619869Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84199/steam-free-deep-rabbit-hole-removal-pixel-psychological-horror-game",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-25T10:02:40.112Z",
@@ -396,7 +396,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.steampowered.com/app/5301870/",
       "title": "Steam 商店頁面",
-      "updated_at": "2026-12-25T10:02:40.112Z"
+      "updated_at": "2026-12-25T11:18:47.623318Z"
     },
     {
       "added_at": "2026-11-10T16:01:27.441249Z",
@@ -874,5 +874,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T11:18:42.067737Z"
+  "updated_at": "2026-12-25T11:18:47.915105Z"
 }
