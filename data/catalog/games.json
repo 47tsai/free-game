@@ -779,10 +779,10 @@
     {
       "added_at": "2026-12-25T21:04:49.742587Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84204/gog-free-memoria-72-hours-fantasy-point-and-click-adventure",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-25T22:58:38.619Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/11882bda-f3dd-4d45-a86e-ed67d33e0928.jpg",
       "created_at": "2026-12-25T21:04:49.742587Z",
       "external_product_id": "memoria",
@@ -793,7 +793,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.gog.com/en/game/memoria",
       "title": "GOG 商店頁面",
-      "updated_at": "2026-12-25T21:04:49.742587Z"
+      "updated_at": "2026-12-25T22:58:38.619Z"
     },
     {
       "added_at": "2026-11-30T10:01:35.249473Z",
@@ -930,5 +930,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T22:58:17.292Z"
+  "updated_at": "2026-12-25T22:58:38.619Z"
 }
