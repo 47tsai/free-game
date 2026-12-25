@@ -361,6 +361,25 @@
       "updated_at": "2026-11-26T22:01:31.540195Z"
     },
     {
+      "added_at": "2026-12-25T04:01:33.619869Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84199/steam-free-deep-rabbit-hole-removal-pixel-psychological-horror-game",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/1a589449-c233-4463-ae9f-8539e736b5da.jpg",
+      "created_at": "2026-12-25T04:01:33.619869Z",
+      "external_product_id": "5301870",
+      "id": "game_7790b05c-85b1-5c65-ba4f-bd251aef2a85",
+      "normalized_title": "steam 商店頁面",
+      "offer_end_at": null,
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/5301870/",
+      "title": "Steam 商店頁面",
+      "updated_at": "2026-12-25T04:01:33.619869Z"
+    },
+    {
       "added_at": "2026-11-10T16:01:27.441249Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83209/battle-sweeper-steam-delisting",
       "claim_notification_pending": false,
@@ -836,5 +855,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T01:09:21.893989Z"
+  "updated_at": "2026-12-25T04:01:33.875646Z"
 }
