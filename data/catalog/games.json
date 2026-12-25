@@ -682,6 +682,25 @@
       "updated_at": "2026-11-04T09:21:41.483114Z"
     },
     {
+      "added_at": "2026-12-25T21:04:49.742496Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84205/deathloop-is-free-to-keep-on-epic-games-store-for-24hr",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/c86935e1-7b27-49e5-bbc9-de8a63cd22bc.jpg",
+      "created_at": "2026-12-25T21:04:49.742496Z",
+      "external_product_id": "deathloop",
+      "id": "game_c939f079-2272-5de1-95a1-af6ce10186e1",
+      "normalized_title": "deathloop",
+      "offer_end_at": "2026-12-27T00:00:00+08:00",
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/deathloop",
+      "title": "《DEATHLOOP》",
+      "updated_at": "2026-12-25T21:04:49.742496Z"
+    },
+    {
       "added_at": "2026-11-08T10:01:30.295880Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83161/gmh-good-morning-human-is-free-to-keep-on-egs",
       "claim_notification_pending": false,
@@ -756,6 +775,25 @@
       "store_url": "https://store.steampowered.com/app/1282110/",
       "title": "逃脫計畫",
       "updated_at": "2026-12-10T16:01:44.666242Z"
+    },
+    {
+      "added_at": "2026-12-25T21:04:49.742587Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84204/gog-free-memoria-72-hours-fantasy-point-and-click-adventure",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/11882bda-f3dd-4d45-a86e-ed67d33e0928.jpg",
+      "created_at": "2026-12-25T21:04:49.742587Z",
+      "external_product_id": "memoria",
+      "id": "game_e05f7bfc-8b3e-56f0-84d2-b689f0299014",
+      "normalized_title": "gog 商店頁面",
+      "offer_end_at": "2026-12-28T22:00:00+08:00",
+      "platform": "gog",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.gog.com/en/game/memoria",
+      "title": "GOG 商店頁面",
+      "updated_at": "2026-12-25T21:04:49.742587Z"
     },
     {
       "added_at": "2026-11-30T10:01:35.249473Z",
@@ -892,5 +930,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T20:27:45.355661Z"
+  "updated_at": "2026-12-25T21:04:50.066887Z"
 }
