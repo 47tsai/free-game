@@ -684,7 +684,7 @@
     {
       "added_at": "2026-12-25T21:04:49.742496Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84205/deathloop-is-free-to-keep-on-epic-games-store-for-24hr",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-25T22:58:17.292Z",
@@ -698,7 +698,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/deathloop",
       "title": "《DEATHLOOP》",
-      "updated_at": "2026-12-25T22:58:17.292Z"
+      "updated_at": "2026-12-26T00:58:47.817348Z"
     },
     {
       "added_at": "2026-11-08T10:01:30.295880Z",
@@ -930,5 +930,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T22:58:38.619Z"
+  "updated_at": "2026-12-26T00:58:48.324608Z"
 }
