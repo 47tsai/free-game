@@ -154,7 +154,7 @@
     {
       "added_at": "2026-12-26T04:01:30.633098Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84209/epic-free-the-seven-enchantments-folk-horror-survival-game",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-26T04:02:24.929Z",
@@ -168,7 +168,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/the-seven-enchantments-374db8",
       "title": "The Seven Enchantments",
-      "updated_at": "2026-12-26T04:02:24.929Z"
+      "updated_at": "2026-12-26T09:33:24.129190Z"
     },
     {
       "added_at": "2026-11-18T10:01:33.180730Z",
@@ -968,5 +968,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:02:24.929Z"
+  "updated_at": "2026-12-26T09:33:24.390388Z"
 }
