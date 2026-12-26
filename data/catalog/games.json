@@ -152,6 +152,25 @@
       "updated_at": "2026-12-18T19:35:12.373265Z"
     },
     {
+      "added_at": "2026-12-26T04:01:30.633098Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84209/epic-free-the-seven-enchantments-folk-horror-survival-game",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/d167f215-bb93-4edc-9a5b-c33f4467086d.jpg",
+      "created_at": "2026-12-26T04:01:30.633098Z",
+      "external_product_id": "the-seven-enchantments-374db8",
+      "id": "game_459761e6-5ebc-5da0-a75a-a5619fb08470",
+      "normalized_title": "the seven enchantments",
+      "offer_end_at": null,
+      "platform": "epic",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.epicgames.com/p/the-seven-enchantments-374db8",
+      "title": "The Seven Enchantments",
+      "updated_at": "2026-12-26T04:01:30.633098Z"
+    },
+    {
       "added_at": "2026-11-18T10:01:33.180730Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83383/steam-the-ghost-of-solaris-free-to-paid",
       "claim_notification_pending": false,
@@ -645,6 +664,25 @@
       "updated_at": "2026-12-04T04:01:26.293564Z"
     },
     {
+      "added_at": "2026-12-26T04:01:30.633185Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84209/epic-free-the-seven-enchantments-folk-horror-survival-game",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/d167f215-bb93-4edc-9a5b-c33f4467086d.jpg",
+      "created_at": "2026-12-26T04:01:30.633185Z",
+      "external_product_id": "3612720",
+      "id": "game_bd7c9e09-8af1-59a1-a1bc-a9bc747f20f8",
+      "normalized_title": "在 steam 褒貶不一",
+      "offer_end_at": null,
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/3612720/The_Seven_Enchantments/",
+      "title": "在 Steam 褒貶不一",
+      "updated_at": "2026-12-26T04:01:30.633185Z"
+    },
+    {
       "added_at": "2026-11-10T16:01:27.441794Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83206/sadball-free-steam-game-delisting-soon",
       "claim_notification_pending": false,
@@ -930,5 +968,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-26T00:58:55.317748Z"
+  "updated_at": "2026-12-26T04:01:30.780957Z"
 }
