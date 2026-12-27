@@ -180,13 +180,12 @@
   color: var(--chi-color-text-primary);
 }
 
-/* 啟用態：選中底線母題——無描邊框、無 inset 粗邊，淡底＋2px 底線＋accent 粗體。 */
+/* 啟用態：淡底＋accent 邊框＋accent 粗體（小圓角按鈕不用 inset 底線，避免底部月牙粗線）。 */
 .fg-chip.is-active,
 .fg-view-toggle .chi-btn.is-active,
 .fg-pagination .chi-btn.is-active {
-  border-color: transparent;
+  border-color: var(--chi-color-accent);
   background: var(--chi-color-panel-muted);
-  box-shadow: inset 0 -2px 0 var(--chi-color-accent);
   color: var(--chi-color-accent);
   font-weight: var(--chi-font-weight-label);
 }
