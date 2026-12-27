@@ -1,2 +1,0 @@
-[console_scripts]
-free-game = free_game.cli:main
