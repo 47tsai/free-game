@@ -1,4 +1,0 @@
-jsonschema[format]<5,>=4.23
-
-[dev]
-pytest<9,>=8.3
