@@ -79,7 +79,7 @@
     {
       "added_at": "2026-12-26T19:54:50.898964Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84215/unbeatable-is-free-to-keep-on-egs-for-24hr",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-27T03:22:59.112Z",
@@ -93,7 +93,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/unbeatable-e0ea49",
       "title": "UNBEATABLE",
-      "updated_at": "2026-12-27T03:22:59.112Z"
+      "updated_at": "2026-12-27T04:01:35.295570Z"
     },
     {
       "added_at": "2026-12-21T22:01:42.589976Z",
@@ -987,5 +987,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T03:22:59.112Z"
+  "updated_at": "2026-12-27T04:01:35.676408Z"
 }
