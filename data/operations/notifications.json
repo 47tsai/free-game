@@ -939,6 +939,18 @@
     {
       "attempt_count": 1,
       "channel": "discord",
+      "created_at": "2026-12-28T00:45:41.233397Z",
+      "game_id": "game_d233c021-53d5-5d36-93b3-8fc50ec81794",
+      "id": "notification_c0a10b60-2c03-503e-b5a4-d27e60108adb",
+      "idempotency_key": "claimed:game_d233c021-53d5-5d36-93b3-8fc50ec81794:2026-12-27T22:46:41.024Z:discord",
+      "last_error": null,
+      "notification_type": "offer_updated",
+      "sent_at": null,
+      "status": "pending"
+    },
+    {
+      "attempt_count": 1,
+      "channel": "discord",
       "created_at": "2026-12-09T22:01:27.645281Z",
       "game_id": "game_eac39bce-5728-54e2-846a-1e40cb551a78",
       "id": "notification_c1ba7c23-bb96-5d8d-a43b-7b1a8ea1756a",
@@ -1238,5 +1250,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T20:19:55.656988Z"
+  "updated_at": "2026-12-28T00:45:42.910270Z"
 }
