@@ -647,10 +647,10 @@
     {
       "added_at": "2026-12-28T04:01:30.715214Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84233/epic-free-together-after-dark-fourth-free-giveaway-co-op-horror",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-28T04:17:21.062Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/475c3fd7-d531-4a06-bde0-c4e799b8a061.jpg",
       "created_at": "2026-12-28T04:01:30.715214Z",
       "external_product_id": "together-after-dark-fa0ce0",
@@ -661,7 +661,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/together-after-dark-fa0ce0",
       "title": "《Together After Dark》",
-      "updated_at": "2026-12-28T04:01:30.715214Z"
+      "updated_at": "2026-12-28T04:17:21.062Z"
     },
     {
       "added_at": "2026-12-17T20:16:13.604446Z",
@@ -1044,5 +1044,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T04:01:31.029191Z"
+  "updated_at": "2026-12-28T04:17:21.062Z"
 }
