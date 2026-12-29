@@ -1,6 +1,6 @@
 {
-  "chiSystemVersion": "2.1.0",
-  "chiSystemCommit": "96588668370639e6aac188c56e1ac86e94da2f2f",
+  "chiSystemVersion": "2.2.0",
+  "chiSystemCommit": "3de7eeaff1d3d530fc406c474b56ba23f3414cf8",
   "site": "fg",
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

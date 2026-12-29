@@ -48,6 +48,13 @@ function element(tag, className, text) {
   return node;
 }
 
+// 計數數字滾動（chi-system v2.2.0 ChiNumber）：有載 motion.js 就逐位滾動，
+// 沒載到就退回純數字；計數口徑不變，reduced-motion 由 motion.js 直接顯示。
+function setCount(node, value, label) {
+  if (window.ChiNumber) window.ChiNumber.set(node, value, { label: label || String(value) });
+  else node.textContent = String(value);
+}
+
 function say(message) {
   $("notice").textContent = message || "";
 }
@@ -544,7 +551,14 @@ function render() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / size));
   state.page = Math.min(state.page, totalPages);
   const pageGames = filtered.slice((state.page - 1) * size, state.page * size);
-  $("summary").textContent = `共 ${filtered.length} 筆遊戲`;
+  const summary = $("summary");
+  let summaryCount = summary.querySelector(".fg-summary__count");
+  if (!summaryCount) {
+    summary.textContent = "共 ";
+    summaryCount = element("span", "fg-summary__count");
+    summary.append(summaryCount, document.createTextNode(" 筆遊戲"));
+  }
+  setCount(summaryCount, filtered.length, filtered.length + " 筆遊戲");
   const gamesEl = $("games");
   gamesEl.replaceChildren();
   gamesEl.className = state.viewMode === "list" ? "fg-list" : "fg-grid";
@@ -580,7 +594,9 @@ function updateFilterCounts() {
   const claimed = state.games.filter(isClaimed).length;
   const statusCounts = { all: state.games.length, claimed, unclaimed: state.games.length - claimed };
   document.querySelectorAll("[data-status-count]").forEach((node) => {
-    node.textContent = String(statusCounts[node.dataset.statusCount] ?? "");
+    const value = statusCounts[node.dataset.statusCount];
+    if (value === undefined) node.textContent = "";
+    else setCount(node, value, value + " 款遊戲");
   });
   const platformCounts = new Map();
   state.games.forEach((game) => {
@@ -588,7 +604,8 @@ function updateFilterCounts() {
   });
   document.querySelectorAll("[data-platform-count]").forEach((node) => {
     const key = node.dataset.platformCount;
-    node.textContent = String(key === "all" ? state.games.length : platformCounts.get(key) || 0);
+    const value = key === "all" ? state.games.length : platformCounts.get(key) || 0;
+    setCount(node, value, value + " 款遊戲");
   });
 }
 

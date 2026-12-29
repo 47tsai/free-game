@@ -171,7 +171,23 @@
   font: inherit;
   font-size: var(--chi-font-size-body-small);
   cursor: pointer;
-  transition: background var(--chi-duration), border-color var(--chi-duration), color var(--chi-duration);
+  transition: background var(--chi-duration), border-color var(--chi-duration), color var(--chi-duration),
+    transform var(--chi-motion-duration-fast) var(--chi-motion-ease-spring);
+}
+
+/* 按壓回彈（chi-system v2.2.0 motion）：與 .chi-btn 同款 scale，6px 小圓角不變。 */
+.fg-chip:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-chip {
+    transition: none;
+  }
+
+  .fg-chip:active {
+    transform: none;
+  }
 }
 
 .fg-chip:focus-visible {

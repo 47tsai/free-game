@@ -28,7 +28,8 @@ assert(!html.includes("icons.svg") && !html.includes("navigation.css"), "The pag
 assert(!app.includes("icons.svg") && !app.includes("function icon("), "The application still depends on the legacy icon sprite.");
 assert(!existsSync(resolve(site, "chi-system/navigation.css")) && !existsSync(resolve(site, "chi-system/icons.svg")),
   "Legacy navigation.css/icons.svg should not remain in the vendored distribution.");
-assert(release.chiSystemVersion === "2.1.0", "release.json must pin CHI v2.1.0.");
+assert(release.chiSystemVersion === "2.2.0", "release.json must pin CHI v2.2.0.");
+assert(html.includes("chi-system/motion.js"), "The page must load the vendored CHI motion runtime.");
 assert(/^[0-9a-f]{40}$/.test(release.chiSystemCommit || ""), "release.json must pin the full CHI source commit.");
 
 const assetRefs = [
