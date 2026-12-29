@@ -393,7 +393,7 @@ function buildCard(game) {
   const content = element("div", "game-card__content");
 
   const topline = element("div", "game-card__topline");
-  topline.append(element("span", "game-card__platform", String(game.platform || "").toUpperCase()));
+  topline.append(element("span", "game-card__platform", String(game.platform || "")));
   topline.append(claimBadge(game));
   content.append(topline);
 
@@ -537,6 +537,7 @@ function focusGameOnce() {
 }
 
 function render() {
+  updateFilterCounts();
   const filtered = filteredGames();
   const pageSizeValue = $("page-size").value;
   const size = pageSizeValue === "all" ? Math.max(1, filtered.length) : Number(pageSizeValue);
@@ -561,11 +562,33 @@ function populatePlatforms() {
   const group = $("platform-filter");
   group.querySelectorAll("[data-platform]:not([data-platform='all'])").forEach((chip) => chip.remove());
   platforms.forEach((platform) => {
-    const chip = element("button", "fg-chip", platform);
+    const chip = element("button", "fg-chip");
+    chip.append(document.createTextNode(platform));
+    const count = element("span", "fg-chip__count");
+    count.dataset.platformCount = platform;
+    chip.append(count);
     chip.type = "button";
     chip.dataset.platform = platform;
     chip.setAttribute("aria-pressed", "false");
     group.append(chip);
+  });
+  updateFilterCounts();
+}
+
+// 篩選膠囊計數一律由目前實際資料算，領取／刪除後 render 時跟著更新。
+function updateFilterCounts() {
+  const claimed = state.games.filter(isClaimed).length;
+  const statusCounts = { all: state.games.length, claimed, unclaimed: state.games.length - claimed };
+  document.querySelectorAll("[data-status-count]").forEach((node) => {
+    node.textContent = String(statusCounts[node.dataset.statusCount] ?? "");
+  });
+  const platformCounts = new Map();
+  state.games.forEach((game) => {
+    if (game.platform) platformCounts.set(game.platform, (platformCounts.get(game.platform) || 0) + 1);
+  });
+  document.querySelectorAll("[data-platform-count]").forEach((node) => {
+    const key = node.dataset.platformCount;
+    node.textContent = String(key === "all" ? state.games.length : platformCounts.get(key) || 0);
   });
 }
 

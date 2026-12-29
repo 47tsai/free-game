@@ -2,7 +2,7 @@
 <!-- Free Game site shell: CHI Design System v2.1.0 (advanced), pinned to 96588668370639e6aac188c56e1ac86e94da2f2f.
      CHI owns the shared header, footer, theme, tokens and component primitives.
      fg.css contains only Free Game-specific layout and game-list styling. -->
-<html lang="zh-Hant" data-chi-theme="light" data-chi-theme-mode="system" data-chi-layout="header" data-chi-brand="fg" data-chi-density="showcase">
+<html lang="zh-Hant" data-chi-theme="light" data-chi-theme-mode="system" data-chi-layout="header" data-chi-brand="fg" data-chi-density="compact">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
   <script src="chi-system/theme.js"></script>
   <link rel="stylesheet" href="chi-system/tokens.css?v=20261227-chi-9658866">
   <link rel="stylesheet" href="chi-system/components.css?v=20261227-chi-9658866">
-  <link rel="stylesheet" href="fg.css?v=20261218-chi-v2">
+  <link rel="stylesheet" href="fg.css?v=20261229-deai">
 </head>
 <body>
   <div class="chi-shell">
@@ -36,10 +36,8 @@
       </header>
 
       <main class="chi-main fg-main" id="main-content" tabindex="-1">
-        <section class="fg-page-header chi-hero">
-          <div class="chi-watermark" aria-hidden="true">C</div>
-          <p class="chi-eyebrow chi-eyebrow--tech">Free Games</p>
-          <h1 class="fg-page-title chi-display">免費<b>遊戲</b></h1>
+        <section class="fg-page-header">
+          <h1 class="fg-page-title">免費遊戲</h1>
         </section>
 
         <section class="fg-controls" aria-label="遊戲清單控制">
@@ -50,16 +48,16 @@
             </div>
             <div class="chi-field">
               <span class="chi-field__label" id="status-filter-label">領取狀態</span>
-              <div id="status-filter" class="fg-chip-group" role="group" aria-labelledby="status-filter-label">
-                <button class="fg-chip is-active" type="button" data-status="all" aria-pressed="true">全部</button>
-                <button class="fg-chip" type="button" data-status="claimed" aria-pressed="false">已領取</button>
-                <button class="fg-chip" type="button" data-status="unclaimed" aria-pressed="false">尚未領取</button>
+              <div id="status-filter" class="fg-segmented" role="group" aria-labelledby="status-filter-label">
+                <button class="fg-chip is-active" type="button" data-status="all" aria-pressed="true">全部<span class="fg-chip__count" data-status-count="all"></span></button>
+                <button class="fg-chip" type="button" data-status="claimed" aria-pressed="false">已領取<span class="fg-chip__count" data-status-count="claimed"></span></button>
+                <button class="fg-chip" type="button" data-status="unclaimed" aria-pressed="false">尚未領取<span class="fg-chip__count" data-status-count="unclaimed"></span></button>
               </div>
             </div>
             <div class="chi-field">
               <span class="chi-field__label" id="platform-filter-label">平台</span>
               <div id="platform-filter" class="fg-chip-group fg-platform-chips" role="group" aria-labelledby="platform-filter-label">
-                <button class="fg-chip is-active" type="button" data-platform="all" aria-pressed="true">全部</button>
+                <button class="fg-chip is-active" type="button" data-platform="all" aria-pressed="true">全部<span class="fg-chip__count" data-platform-count="all"></span></button>
               </div>
             </div>
           </div>
