@@ -629,10 +629,10 @@
     {
       "added_at": "2026-12-28T22:01:30.921284Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84260/alien-isolation-is-free-to-claim-on-epic-games-store",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2026-12-29T04:07:00.249Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/dd13106f-1774-4bf6-8d64-09233c405189.jpg",
       "created_at": "2026-12-28T22:01:30.921284Z",
       "external_product_id": "alien-isolation",
@@ -643,7 +643,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/alien-isolation",
       "title": "《Alien: Isolation》",
-      "updated_at": "2026-12-28T22:01:30.921284Z"
+      "updated_at": "2026-12-29T04:07:00.249Z"
     },
     {
       "added_at": "2026-12-25T20:27:33.188973Z",
@@ -1082,5 +1082,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T04:06:58.317Z"
+  "updated_at": "2026-12-29T04:07:00.249Z"
 }
