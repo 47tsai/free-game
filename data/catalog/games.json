@@ -190,6 +190,25 @@
       "updated_at": "2026-12-26T09:33:24.129190Z"
     },
     {
+      "added_at": "2026-12-29T04:01:31.573569Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84263/pop-jellypangpang-delisting-january-2027-existing-players-can-continue-playing",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/a7522d4d-54c5-4f09-b02e-601fd77b178c.jpg",
+      "created_at": "2026-12-29T04:01:31.573569Z",
+      "external_product_id": "5396440",
+      "id": "game_4a217ed2-f0fd-50e6-baea-e1b0019d3228",
+      "normalized_title": "果凍爆爆樂",
+      "offer_end_at": null,
+      "platform": "steam",
+      "reminder_last_sent_at": null,
+      "store_url": "https://store.steampowered.com/app/5396440/",
+      "title": "果凍爆爆樂",
+      "updated_at": "2026-12-29T04:01:31.573569Z"
+    },
+    {
       "added_at": "2026-11-18T10:01:33.180730Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83383/steam-the-ghost-of-solaris-free-to-paid",
       "claim_notification_pending": false,
@@ -1063,5 +1082,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T22:01:31.141995Z"
+  "updated_at": "2026-12-29T04:01:31.732380Z"
 }
