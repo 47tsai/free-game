@@ -885,8 +885,8 @@
       "idempotency_key": "new_game:game_3eee5ebd-0d85-5d4f-88b3-96296ad5821a:discord",
       "last_error": null,
       "notification_type": "new_offer",
-      "sent_at": null,
-      "status": "pending"
+      "sent_at": "2026-12-30T21:47:19.394745Z",
+      "status": "sent"
     },
     {
       "attempt_count": 1,
@@ -1382,5 +1382,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:47:17.627733Z"
+  "updated_at": "2026-12-30T21:47:19.642663Z"
 }
