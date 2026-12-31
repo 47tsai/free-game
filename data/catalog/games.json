@@ -174,7 +174,7 @@
     {
       "added_at": "2026-12-30T21:47:15.717091Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84307/gog-free-anna-quest-point-and-click-adventure-game-72-hour-giveaway",
-      "claim_notification_pending": true,
+      "claim_notification_pending": false,
       "claim_source": "manual",
       "claim_status": "claimed",
       "claimed_at": "2026-12-30T22:20:08.121Z",
@@ -188,7 +188,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.gog.com/en/game/annas_quest",
       "title": "Anna's Quest",
-      "updated_at": "2026-12-30T22:20:08.121Z"
+      "updated_at": "2026-12-31T02:07:43.698656Z"
     },
     {
       "added_at": "2026-12-18T19:35:04.323284Z",
@@ -1157,5 +1157,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:20:08.121Z"
+  "updated_at": "2026-12-31T02:07:43.897973Z"
 }
