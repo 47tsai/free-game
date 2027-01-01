@@ -837,10 +837,10 @@
     {
       "added_at": "2026-12-31T21:42:11.358893Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84322/payday-3-is-free-to-keep-on-epic-games-store-until-january-8",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2027-01-01T12:18:34.536Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/4e997f52-2f29-4b0f-8bdb-2af62a972b6d.jpg",
       "created_at": "2026-12-31T21:42:11.358893Z",
       "external_product_id": "payday-3",
@@ -851,7 +851,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://store.epicgames.com/p/payday-3",
       "title": "PAYDAY 3",
-      "updated_at": "2026-12-31T21:42:11.358893Z"
+      "updated_at": "2027-01-01T12:18:34.536Z"
     },
     {
       "added_at": "2026-12-26T04:01:30.633185Z",
@@ -1214,5 +1214,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:17:13.940Z"
+  "updated_at": "2027-01-01T12:18:34.536Z"
 }
