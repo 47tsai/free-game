@@ -247,6 +247,25 @@
       "updated_at": "2026-12-29T10:01:44.741907Z"
     },
     {
+      "added_at": "2027-01-01T12:07:42.210996Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84332/dlsite-2027-january-free-games-and-cg",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/24a12328-dd20-42de-8576-557bf1c05bb8.jpg",
+      "created_at": "2027-01-01T12:07:42.210996Z",
+      "external_product_id": "RJ118544.html",
+      "id": "game_50229a75-844d-593d-861c-ac66e02d61bc",
+      "normalized_title": "運動部合同で部活少女や女子マネ 顧問をマゾビッチに堕して乱パ壮行会してみた",
+      "offer_end_at": null,
+      "platform": "dlsite",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.dlsite.com/maniax/work/=/product_id/RJ118544.html",
+      "title": "運動部合同で部活少女や女子マネ、顧問をマゾビッチに堕して乱パ壮行会してみた",
+      "updated_at": "2027-01-01T12:07:42.210996Z"
+    },
+    {
       "added_at": "2026-11-18T10:01:33.180730Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/83383/steam-the-ghost-of-solaris-free-to-paid",
       "claim_notification_pending": false,
@@ -568,6 +587,25 @@
       "store_url": "https://www.pocoapokemon.jp/tc/news/188",
       "title": "官方網站公告",
       "updated_at": "2026-11-14T09:40:55.527573Z"
+    },
+    {
+      "added_at": "2027-01-01T12:07:42.211086Z",
+      "article_url": "https://www.4gamers.com.tw/news/detail/84332/dlsite-2027-january-free-games-and-cg",
+      "claim_notification_pending": false,
+      "claim_source": null,
+      "claim_status": "unclaimed",
+      "claimed_at": null,
+      "cover_image_url": "https://img.4gamers.com.tw/news-image/24a12328-dd20-42de-8576-557bf1c05bb8.jpg",
+      "created_at": "2027-01-01T12:07:42.211086Z",
+      "external_product_id": "RJ155674.html",
+      "id": "game_94888920-ec5d-5679-a46f-16ccc7e3f75c",
+      "normalized_title": "新体操 妖艶レッスン 仮",
+      "offer_end_at": null,
+      "platform": "dlsite",
+      "reminder_last_sent_at": null,
+      "store_url": "https://www.dlsite.com/maniax/work/=/product_id/RJ155674.html",
+      "title": "新体操 妖艶レッスン(仮)",
+      "updated_at": "2027-01-01T12:07:42.211086Z"
     },
     {
       "added_at": "2026-12-04T04:01:26.293633Z",
@@ -1176,5 +1214,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:42:11.575576Z"
+  "updated_at": "2027-01-01T12:07:42.354910Z"
 }
