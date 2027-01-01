@@ -591,10 +591,10 @@
     {
       "added_at": "2027-01-01T12:07:42.211086Z",
       "article_url": "https://www.4gamers.com.tw/news/detail/84332/dlsite-2027-january-free-games-and-cg",
-      "claim_notification_pending": false,
-      "claim_source": null,
-      "claim_status": "unclaimed",
-      "claimed_at": null,
+      "claim_notification_pending": true,
+      "claim_source": "manual",
+      "claim_status": "claimed",
+      "claimed_at": "2027-01-01T12:17:13.940Z",
       "cover_image_url": "https://img.4gamers.com.tw/news-image/24a12328-dd20-42de-8576-557bf1c05bb8.jpg",
       "created_at": "2027-01-01T12:07:42.211086Z",
       "external_product_id": "RJ155674.html",
@@ -605,7 +605,7 @@
       "reminder_last_sent_at": null,
       "store_url": "https://www.dlsite.com/maniax/work/=/product_id/RJ155674.html",
       "title": "新体操 妖艶レッスン(仮)",
-      "updated_at": "2027-01-01T12:07:42.211086Z"
+      "updated_at": "2027-01-01T12:17:13.940Z"
     },
     {
       "added_at": "2026-12-04T04:01:26.293633Z",
@@ -1214,5 +1214,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:07:42.354910Z"
+  "updated_at": "2027-01-01T12:17:13.940Z"
 }
